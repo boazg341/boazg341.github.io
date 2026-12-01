@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G. Boaz — C-26 Automobile Engineering Resource Hub</title>
+
+  <!-- Modern Geometric Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      /* PowerPoint-style silk-smooth non-bouncy deceleration curve */
+      --ppt-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ppt-dur: 620ms;
+      --ppt-morph-dur: 580ms;
+
+      /* Contrasting Pastel Palette Tokens */
+      --pastel-coral: #FFB5A7;
+      --pastel-apricot: #FCD5CE;
+      --pastel-mint: #A8E6CF;
+      --pastel-lavender: #BDB2FF;
+      --pastel-rose: #FFCAD4;
+      --pastel-sky: #B8E1FF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #FFFBF7;
+      /* Base fallback multi-stop pastel gradient (never flat solid) */
+      background: linear-gradient(135deg, #FFB5A7 0%, #FCD5CE 32%, #A8E6CF 68%, #BDB2FF 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================================
+       1. ANIMATED CONTRASTING PASTEL MESH CANVAS (ZERO FLAT BACKGROUNDS)
+       ===================================================================== */
+    .pastel-mesh-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(125deg, #FFB5A7 0%, #FCD5CE 28%, #A8E6CF 64%, #BDB2FF 100%);
+    }
+
+    .mesh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      will-change: transform;
+    }
+
+    .mesh-orb-1 {
+      width: 62vw;
+      height: 62vw;
+      top: -18vw;
+      left: -14vw;
+      background: radial-gradient(circle at 40% 40%, #FFB5A7 0%, #FCD5CE 55%, rgba(255, 181, 167, 0) 78%);
+      animation: driftOrbOne 22s ease-in-out infinite alternate;
+    }
+
+    .mesh-orb-2 {
+      width: 58vw;
+      height: 58vw;
+      top: -10vw;
+      right: -16vw;
+      background: radial-gradient(circle at 50% 50%, #A8E6CF 0%, #B8E1FF 52%, rgba(168, 230, 207, 0) 78%);
+      animation: driftOrbTwo 26s ease-in-out infinite alternate;
+    }
+
+    .mesh-orb-3 {
+      width: 64vw;
+      height: 64vw;
+      bottom: -24vw;
+      left: 16vw;
+      background: radial-gradient(circle at 50% 50%, #BDB2FF 0%, #FFCAD4 54%, rgba(189, 178, 255, 0) 78%);
+      animation: driftOrbThree 28s ease-in-out infinite alternate;
+    }
+
+    .mesh-orb-4 {
+      width: 48vw;
+      height: 48vw;
+      bottom: -12vw;
+      right: -8vw;
+      background: radial-gradient(circle at 45% 45%, #FCD5CE 0%, #A8E6CF 58%, rgba(252, 213, 206, 0) 78%);
+      animation: driftOrbFour 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOrbOne {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(9vw, 6vh, 0) scale(1.1); }
+      100% { transform: translate3d(4vw, 12vh, 0) scale(0.96); }
+    }
+    @keyframes driftOrbTwo {
+      0% { transform: translate3d(0, 0, 0) scale(1.05); }
+      50% { transform: translate3d(-10vw, 10vh, 0) scale(0.95); }
+      100% { transform: translate3d(-5vw, 4vh, 0) scale(1.12); }
+    }
+    @keyframes driftOrbThree {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-7vw, -9vh, 0) scale(1.1); }
+      100% { transform: translate3d(8vw, -5vh, 0) scale(0.98); }
+    }
+    @keyframes driftOrbFour {
+      0% { transform: translate3d(0, 0, 0) scale(0.98); }
+      50% { transform: translate3d(-6vw, -8vh, 0) scale(1.12); }
+      100% { transform: translate3d(-12vw, -3vh, 0) scale(1.02); }
+    }
+
+    /* Subtle tactile noise film layered over canvas & glass */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* =====================================================================
+       2. LIQUID GLASS & SMOKED GLASSMORPHISM SURFACES
+       ===================================================================== */
+    .smoked-glass {
+      position: relative;
+      background: linear-gradient(145deg, rgba(16, 18, 26, 0.56) 0%, rgba(22, 25, 38, 0.48) 100%);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      border-left: 1px solid rgba(255, 255, 255, 0.32);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 20px 50px -12px rgba(10, 12, 22, 0.38),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .smoked-glass-sub {
+      background: linear-gradient(145deg, rgba(14, 16, 24, 0.58) 0%, rgba(24, 27, 42, 0.44) 100%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      border-left: 1px solid rgba(255, 255, 255, 0.24);
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .smoked-card-interactive {
+      transition: transform var(--ppt-dur) var(--ppt-ease), box-shadow var(--ppt-dur) var(--ppt-ease), border-color var(--ppt-dur) var(--ppt-ease);
+      will-change: transform;
+    }
+
+    .smoked-card-interactive:hover {
+      transform: translate3d(0, -5px, 16px) scale(1.012);
+      border-top-color: rgba(255, 255, 255, 0.5);
+      border-left-color: rgba(255, 255, 255, 0.45);
+      box-shadow:
+        0 28px 60px -12px rgba(10, 12, 22, 0.48),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.34);
+    }
+
+    /* Subtle highlight ring for G. Boaz's own taught subjects */
+    .taught-highlight {
+      box-shadow:
+        0 20px 50px -12px rgba(10, 12, 22, 0.42),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+        0 0 0 1px rgba(168, 230, 207, 0.28);
+    }
+
+    /* Floating Pill Liquid-Glass Navigation Bar */
+    .liquid-nav {
+      background: linear-gradient(135deg, rgba(16, 18, 26, 0.62) 0%, rgba(26, 29, 44, 0.52) 100%);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border-top: 1px solid rgba(255, 255, 255, 0.38);
+      border-left: 1px solid rgba(255, 255, 255, 0.32);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 18px 42px -10px rgba(10, 12, 22, 0.44),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Sliding Glass Morph Indicator Pill */
+    .nav-pill-slider,
+    .filter-pill-slider,
+    .calc-pill-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(189, 178, 255, 0.42) 0%, rgba(255, 181, 167, 0.44) 55%, rgba(168, 230, 207, 0.42) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.55);
+      border-left: 1px solid rgba(255, 255, 255, 0.45);
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 20px rgba(10, 12, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      transition: transform var(--ppt-dur) var(--ppt-ease), width var(--ppt-dur) var(--ppt-ease);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Contrasting Pastel Gradient Accents (Zero Flat Solids) */
+    .btn-pastel-lav-peach {
+      background: linear-gradient(135deg, #BDB2FF 0%, #FFCAD4 50%, #FFB5A7 100%);
+      color: #141622;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-left: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 10px 26px -6px rgba(189, 178, 255, 0.48);
+      transition: transform 550ms var(--ppt-ease), box-shadow 550ms var(--ppt-ease);
+    }
+    .btn-pastel-lav-peach:hover {
+      transform: translate3d(0, -2px, 0) scale(1.025);
+      box-shadow: 0 14px 32px -6px rgba(255, 181, 167, 0.62);
+    }
+
+    .btn-pastel-mint-rose {
+      background: linear-gradient(135deg, #A8E6CF 0%, #FCD5CE 52%, #FFCAD4 100%);
+      color: #141622;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-left: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 10px 26px -6px rgba(168, 230, 207, 0.48);
+      transition: transform 550ms var(--ppt-ease), box-shadow 550ms var(--ppt-ease);
+    }
+    .btn-pastel-mint-rose:hover {
+      transform: translate3d(0, -2px, 0) scale(1.025);
+      box-shadow: 0 14px 32px -6px rgba(252, 213, 206, 0.62);
+    }
+
+    .btn-pastel-aqua-lav {
+      background: linear-gradient(135deg, #A8E6CF 0%, #B8E1FF 48%, #BDB2FF 100%);
+      color: #141622;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-left: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 10px 26px -6px rgba(168, 230, 207, 0.45);
+      transition: transform 550ms var(--ppt-ease), box-shadow 550ms var(--ppt-ease);
+    }
+    .btn-pastel-aqua-lav:hover {
+      transform: translate3d(0, -2px, 0) scale(1.025);
+      box-shadow: 0 14px 32px -6px rgba(189, 178, 255, 0.58);
+    }
+
+    .badge-coral-lav {
+      background: linear-gradient(135deg, #FFB5A7 0%, #BDB2FF 100%);
+      color: #141622;
+    }
+    .badge-mint-rose {
+      background: linear-gradient(135deg, #A8E6CF 0%, #FFCAD4 100%);
+      color: #141622;
+    }
+    .badge-apricot-mint {
+      background: linear-gradient(135deg, #FCD5CE 0%, #A8E6CF 100%);
+      color: #141622;
+    }
+    .badge-lav-mint {
+      background: linear-gradient(135deg, #BDB2FF 0%, #A8E6CF 100%);
+      color: #141622;
+    }
+
+    .text-pastel-grad {
+      background: linear-gradient(115deg, #FFF7F4 0%, #FCD5CE 34%, #A8E6CF 68%, #BDB2FF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* =====================================================================
+       3. POWERPOINT CHOREOGRAPHY: 3D SPATIAL PUSH, DEPTH RECESS & CURTAINS
+       STRICTLY ZERO OPACITY FADE-INS/OUTS AND ZERO BOUNCE
+       ===================================================================== */
+    .stage-perspective {
+      perspective: 1200px;
+      perspective-origin: 50% 30%;
+      transform-style: preserve-3d;
+    }
+
+    .stage-shell {
+      transition: transform var(--ppt-morph-dur) var(--ppt-ease), filter var(--ppt-morph-dur) var(--ppt-ease);
+      transform-origin: center top;
+      will-change: transform;
+    }
+
+    /* Background cards recess smoothly into Z-space when Morph Drawer opens */
+    body.modal-open .stage-shell {
+      transform: translate3d(0, 14px, -110px) scale(0.955);
+      filter: brightness(0.84);
+      pointer-events: none;
+    }
+
+    .section-viewport {
+      position: relative;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+      overflow: hidden;
+      min-height: 68vh;
+    }
+
+    .ppt-slide {
+      display: none;
+      width: 100%;
+      transform-origin: center center;
+      will-change: transform, clip-path;
+    }
+
+    .ppt-slide.is-active {
+      display: block;
+      position: relative;
+      z-index: 2;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .ppt-slide.is-animating-out {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Directional 3D Spatial Push + Depth-Scale Keyframes (NO Opacity Fading) */
+    @keyframes pptPushInRight {
+      0% {
+        transform: translate3d(104%, 0, -90px) scale(0.91);
+        clip-path: inset(0 0 0 8% round 28px);
+      }
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        clip-path: inset(0 0 0 0 round 0px);
+      }
+    }
+
+    @keyframes pptPushOutLeft {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        clip-path: inset(0 0 0 0 round 0px);
+      }
+      100% {
+        transform: translate3d(-104%, 0, -140px) scale(0.88);
+        clip-path: inset(0 10% 0 0 round 28px);
+      }
+    }
+
+    @keyframes pptPushInLeft {
+      0% {
+        transform: translate3d(-104%, 0, -90px) scale(0.91);
+        clip-path: inset(0 8% 0 0 round 28px);
+      }
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        clip-path: inset(0 0 0 0 round 0px);
+      }
+    }
+
+    @keyframes pptPushOutRight {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        clip-path: inset(0 0 0 0 round 0px);
+      }
+      100% {
+        transform: translate3d(104%, 0, -140px) scale(0.88);
+        clip-path: inset(0 0 0 10% round 28px);
+      }
+    }
+
+    .push-in-right { animation: pptPushInRight 640ms var(--ppt-ease) forwards; }
+    .push-out-left { animation: pptPushOutLeft 640ms var(--ppt-ease) forwards; }
+    .push-in-left  { animation: pptPushInLeft  640ms var(--ppt-ease) forwards; }
+    .push-out-right { animation: pptPushOutRight 640ms var(--ppt-ease) forwards; }
+
+    /* Geometric Curtain Reveal (clip-path unmask + directional glide, NO opacity fade) */
+    @keyframes curtainUnmask {
+      0% {
+        clip-path: inset(0 0 100% 0 round 16px);
+        transform: translate3d(0, 22px, 0);
+      }
+      100% {
+        clip-path: inset(0 0 0% 0 round 16px);
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .curtain-row {
+      animation: curtainUnmask 580ms var(--ppt-ease) both;
+    }
+
+    /* Morph Modal Overlay */
+    .morph-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(14, 16, 26, 0.42) 0%, rgba(28, 22, 40, 0.36) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      clip-path: inset(50% 0 50% 0);
+      transition: clip-path 560ms var(--ppt-ease);
+    }
+
+    .morph-backdrop.is-open {
+      display: flex;
+    }
+
+    .morph-backdrop.is-visible {
+      clip-path: inset(0% 0 0% 0);
+    }
+
+    .morph-dialog {
+      width: 100%;
+      max-width: 900px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 28px;
+      will-change: transform;
+      transform-origin: top left;
+    }
+
+    /* Notice Expandable Curtain */
+    .notice-curtain-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 560ms var(--ppt-ease);
+    }
+    .notice-curtain-body.is-expanded {
+      grid-template-rows: 1fr;
+    }
+    .notice-curtain-inner {
+      overflow: hidden;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 560ms var(--ppt-ease), transform 560ms var(--ppt-ease);
+      transform: translate3d(0, -10px, 0);
+    }
+    .notice-curtain-body.is-expanded .notice-curtain-inner {
+      clip-path: inset(0 0 0% 0);
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Smoked Glass Input Controls */
+    .glass-input {
+      background: linear-gradient(135deg, rgba(12, 14, 22, 0.65) 0%, rgba(24, 27, 42, 0.52) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #FFFBF7;
+      transition: border-color 450ms var(--ppt-ease), box-shadow 450ms var(--ppt-ease);
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: rgba(189, 178, 255, 0.72);
+      box-shadow: 0 0 0 3px rgba(168, 230, 207, 0.22);
+    }
+    .glass-input::placeholder {
+      color: rgba(255, 240, 232, 0.45);
+    }
+
+    /* Custom Pastel Range Slider */
+    input[type="range"].pastel-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #FFB5A7 0%, #FCD5CE 33%, #A8E6CF 68%, #BDB2FF 100%);
+      outline: none;
+    }
+    input[type="range"].pastel-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FCD5CE 100%);
+      border: 2px solid #161826;
+      box-shadow: 0 4px 12px rgba(10, 12, 22, 0.45);
+      cursor: pointer;
+    }
+
+    /* Toast Notification (Geometric Slide + Curtain, Zero Opacity Fade) */
+    .glass-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      transform: translate3d(0, 140%, 0) scale(0.94);
+      clip-path: inset(100% 0 0 0 round 18px);
+      transition: transform 560ms var(--ppt-ease), clip-path 560ms var(--ppt-ease);
+      pointer-events: none;
+    }
+    .glass-toast.is-shown {
+      transform: translate3d(0, 0, 0) scale(1);
+      clip-path: inset(0 0 0 0 round 18px);
+      pointer-events: auto;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(16, 18, 26, 0.25);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #FFB5A7, #A8E6CF, #BDB2FF);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-purple-300/40 selection:text-white">
+  <!-- Full-Viewport Animated Contrasting Pastel Mesh Canvas -->
+  <div class="pastel-mesh-canvas" aria-hidden="true">
+    <div class="mesh-orb mesh-orb-1"></div>
+    <div class="mesh-orb mesh-orb-2"></div>
+    <div class="mesh-orb mesh-orb-3"></div>
+    <div class="mesh-orb mesh-orb-4"></div>
+  </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       FLOATING LIQUID-GLASS PILL NAVIGATION BAR
+       ===================================================================== -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <!-- Brand Pill -->
+      <button
+        type="button"
+        onclick="navigateToSection('overview')"
+        class="pointer-events-auto liquid-nav rounded-full px-3.5 py-2 flex items-center gap-2.5 text-left transition-transform duration-500 hover:scale-[1.02] cursor-pointer"
+        aria-label="Go to Overview"
+      >
+        <span class="w-8 h-8 rounded-full badge-coral-lav flex items-center justify-center font-extrabold text-xs tracking-tight shadow-md shrink-0">
+          GB
+        </span>
+        <span class="hidden md:flex flex-col leading-tight">
+          <span class="text-sm font-bold text-white tracking-tight">G. Boaz</span>
+          <span class="text-[11px] text-orange-100/80 font-medium">Auto Engg · GPT VJA</span>
+        </span>
+      </button>
+
+      <!-- Sliding Indicator Main Pill Nav -->
+      <nav
+        id="mainNav"
+        aria-label="Primary sections"
+        class="pointer-events-auto liquid-nav rounded-full p-1 relative flex items-center gap-0.5 sm:gap-1 overflow-x-auto max-w-full"
+      >
+        <div id="navSlider" class="nav-pill-slider" aria-hidden="true"></div>
+        <button type="button" data-section="overview" class="nav-tab relative z-10 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white whitespace-nowrap transition-colors cursor-pointer">
+          Overview
+        </button>
+        <button type="button" data-section="subjects" class="nav-tab relative z-10 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 hover:text-white whitespace-nowrap transition-colors cursor-pointer">
+          C-26 Subjects
+        </button>
+        <button type="button" data-section="notices" class="nav-tab relative z-10 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer">
+          Notices
+          <span id="navNoticeBadge" class="badge-coral-lav text-[10px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">5</span>
+        </button>
+        <button type="button" data-section="calculator" class="nav-tab relative z-10 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 hover:text-white whitespace-nowrap transition-colors cursor-pointer">
+          Calculators
+        </button>
+        <button type="button" data-section="profile" class="nav-tab relative z-10 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 hover:text-white whitespace-nowrap transition-colors cursor-pointer">
+          Projects &amp; Profile
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN 3D PERSPECTIVE STAGE SHELL
+       ===================================================================== -->
+  <div class="stage-perspective relative z-10 pt-24 sm:pt-28 pb-16 px-3 sm:px-6">
+    <div id="stageShell" class="stage-shell max-w-6xl mx-auto">
+      <main id="sectionViewport" class="section-viewport">
+
+        <!-- ===============================================================
+             SLIDE 1: OVERVIEW & HERO LAUNCHPAD
+             =============================================================== -->
+        <section id="slide-overview" class="ppt-slide is-active" aria-label="Overview and Welcome">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+            <!-- Hero Identity Card -->
+            <div class="lg:col-span-8 smoked-glass rounded-[28px] p-6 sm:p-9 flex flex-col justify-between">
+              <div>
+                <!-- Timeless Curriculum Pill (No Hardcoded Academic Years) -->
+                <div class="inline-flex items-center gap-2 smoked-glass-sub rounded-full px-3.5 py-1.5 mb-5">
+                  <span class="w-2.5 h-2.5 rounded-full badge-mint-rose inline-block"></span>
+                  <span class="text-xs font-semibold tracking-wide text-orange-50/90">
+                    AP SBTET C-26 Curriculum · Diploma in Automobile Engineering
+                  </span>
+                </div>
+
+                <!-- Lecturer Name & Credentials -->
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                  <span class="text-pastel-grad">G. Boaz</span>
+                </h1>
+                <p class="mt-2.5 text-base sm:text-xl font-semibold text-orange-50/95">
+                  Lecturer in Automobile Engineering
+                </p>
+                <p class="mt-1 text-xs sm:text-sm font-semibold text-emerald-200/95">
+                  B.Tech, Mechanical Engineering · JNTUK Vizianagaram
+                </p>
+                <p class="mt-1.5 text-sm sm:text-base font-medium text-orange-100/80 flex items-center gap-2">
+                  <svg class="w-4 h-4 shrink-0 text-purple-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0118 17.5C15.5 19 13.5 19.5 12 20c-1.5-.5-3.5-1-6-2.5a12.083 12.083 0 01-.16-6.922L12 14z" />
+                  </svg>
+                  Government Polytechnic, Vijayawada
+                </p>
+
+                <!-- Concise Student Welcome Note -->
+                <p class="mt-5 text-sm sm:text-base leading-relaxed text-orange-50/85 max-w-2xl">
+                  Welcome to your centralized C-26 Automobile Engineering student hub. Explore my directly taught courses—including <strong class="text-white">Elements of Automobile Engineering</strong>, <strong class="text-white">Strength of Materials &amp; Fluid Mechanics</strong>, <strong class="text-white">Industrial &amp; Transport Management</strong>, <strong class="text-white">Computer &amp; Digital Skills</strong>, <strong class="text-white">Vehicle Diagnosis &amp; Controls Lab</strong>, and <strong class="text-white">CAD Labs I &amp; II</strong>—alongside the full departmental C-26 syllabus reference.
+                </p>
+              </div>
+
+              <!-- Quick-Action Pastel-Gradient Pill Buttons -->
+              <div class="mt-7 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onclick="navigateToSection('subjects', { filter: 'All', scope: 'mine' })"
+                  class="btn-pastel-lav-peach px-5 py-3 rounded-full text-sm font-bold flex items-center gap-2 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10V6a2 2 0 012-2h6a2 2 0 012 2v4" />
+                  </svg>
+                  My Subjects &amp; Notes
+                </button>
+
+                <button
+                  type="button"
+                  onclick="openLabManualSpotlight()"
+                  class="btn-pastel-mint-rose px-5 py-3 rounded-full text-sm font-bold flex items-center gap-2 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Lab Manuals
+                </button>
+
+                <button
+                  type="button"
+                  onclick="navigateToSection('notices')"
+                  class="btn-pastel-aqua-lav px-5 py-3 rounded-full text-sm font-bold flex items-center gap-2 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                  </svg>
+                  Announcements
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Telemetry / Dynamic Portal Snapshot Panel -->
+            <div class="lg:col-span-4 flex flex-col gap-5">
+              <!-- Live Auto-Calculated Snapshot Card -->
+              <div class="smoked-glass rounded-[28px] p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="text-sm font-bold uppercase tracking-wider text-orange-100/80">C-26 Hub Snapshot</h2>
+                  <span class="badge-apricot-mint text-[11px] font-extrabold px-2.5 py-1 rounded-full">Dynamic</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="smoked-glass-sub rounded-2xl p-3.5">
+                    <div id="statMyCourses" class="text-2xl font-extrabold text-pastel-grad">07</div>
+                    <div class="text-xs text-orange-100/80 mt-0.5 font-medium">My Taught Courses</div>
+                  </div>
+                  <div class="smoked-glass-sub rounded-2xl p-3.5">
+                    <div id="statTotalCourses" class="text-2xl font-extrabold text-pastel-grad">17</div>
+                    <div class="text-xs text-orange-100/80 mt-0.5 font-medium">C-26 Courses Indexed</div>
+                  </div>
+                  <div class="smoked-glass-sub rounded-2xl p-3.5">
+                    <div id="statTotalUnits" class="text-2xl font-extrabold text-pastel-grad">85</div>
+                    <div class="text-xs text-orange-100/80 mt-0.5 font-medium">Units &amp; Lab Modules</div>
+                  </div>
+                  <div class="smoked-glass-sub rounded-2xl p-3.5">
+                    <div class="text-2xl font-extrabold text-pastel-grad">03</div>
+                    <div class="text-xs text-orange-100/80 mt-0.5 font-medium">Live Lab Solvers</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Highlighted Department Notice Preview (Timeless) -->
+              <div
+                onclick="navigateToSection('notices')"
+                role="button"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter') navigateToSection('notices')"
+                class="smoked-glass smoked-card-interactive rounded-[28px] p-6 cursor-pointer flex-1 flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="badge-coral-lav text-[11px] font-extrabold px-2.5 py-1 rounded-full">PINNED UPDATE</span>
+                    <span class="font-mono text-xs text-orange-100/80">Ongoing Term</span>
+                  </div>
+                  <h3 class="text-base font-bold text-white leading-snug">
+                    Vehicle Diagnosis &amp; IC Engine Testing Lab — OBD-II &amp; Emission Logbooks
+                  </h3>
+                  <p class="text-xs text-orange-100/80 mt-2 leading-relaxed">
+                    Submit completed 26AE408L observation sheets (Compression Test, 5-Gas Analyzer &amp; OBD-II DTC printout) prior to internal practical review.
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-emerald-200">
+                  <span>Open student notice board</span>
+                  <span>&rarr;</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick C-26 Semester Jump Row -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <button
+              type="button"
+              onclick="navigateToSection('subjects', { filter: 'I Year', scope: 'all' })"
+              class="smoked-glass smoked-card-interactive rounded-3xl p-5 text-left cursor-pointer"
+            >
+              <span class="badge-coral-lav text-[11px] font-extrabold px-2.5 py-1 rounded-full">I YEAR</span>
+              <h3 class="mt-3 text-sm sm:text-base font-bold text-white">EAE &amp; Digital Skills</h3>
+              <p class="mt-1 text-xs text-orange-100/75">26AE105T, 26AE110L, Drawing &amp; Auto Lab-I</p>
+            </button>
+
+            <button
+              type="button"
+              onclick="navigateToSection('subjects', { filter: 'Sem III', scope: 'all' })"
+              class="smoked-glass smoked-card-interactive rounded-3xl p-5 text-left cursor-pointer"
+            >
+              <span class="badge-lav-mint text-[11px] font-extrabold px-2.5 py-1 rounded-full">SEM III</span>
+              <h3 class="mt-3 text-sm sm:text-base font-bold text-white">CAD-I &amp; Power Plants</h3>
+              <p class="mt-1 text-xs text-orange-100/75">26AE308L CAD Lab-I, Mechanics, Transmission</p>
+            </button>
+
+            <button
+              type="button"
+              onclick="navigateToSection('subjects', { filter: 'Sem IV', scope: 'all' })"
+              class="smoked-glass smoked-card-interactive rounded-3xl p-5 text-left cursor-pointer"
+            >
+              <span class="badge-mint-rose text-[11px] font-extrabold px-2.5 py-1 rounded-full">SEM IV</span>
+              <h3 class="mt-3 text-sm sm:text-base font-bold text-white">SOM, FM &amp; Diagnostics</h3>
+              <p class="mt-1 text-xs text-orange-100/75">26AE403T SOM &amp; FM, 26AE408L Diagnosis Lab</p>
+            </button>
+
+            <button
+              type="button"
+              onclick="navigateToSection('subjects', { filter: 'Sem V', scope: 'all' })"
+              class="smoked-glass smoked-card-interactive rounded-3xl p-5 text-left cursor-pointer"
+            >
+              <span class="badge-apricot-mint text-[11px] font-extrabold px-2.5 py-1 rounded-full">SEM V</span>
+              <h3 class="mt-3 text-sm sm:text-base font-bold text-white">ITM, CAD-II &amp; EVs</h3>
+              <p class="mt-1 text-xs text-orange-100/75">26AE501T ITM (MTO), 26AE508L CAD Lab-II</p>
+            </button>
+
+            <button
+              type="button"
+              onclick="navigateToSection('subjects', { filter: 'Sem VI', scope: 'all' })"
+              class="smoked-glass smoked-card-interactive rounded-3xl p-5 text-left cursor-pointer"
+            >
+              <span class="badge-lav-mint text-[11px] font-extrabold px-2.5 py-1 rounded-full">SEM VI</span>
+              <h3 class="mt-3 text-sm sm:text-base font-bold text-white">Industrial Training</h3>
+              <p class="mt-1 text-xs text-orange-100/75">26AE601I · 6-Month Industry Immersion</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 2: INTERACTIVE C-26 SUBJECT & SEMESTER HUB
+             =============================================================== -->
+        <section id="slide-subjects" class="ppt-slide" aria-label="C-26 Subjects and Semester Resources">
+          <div class="smoked-glass rounded-[28px] p-5 sm:p-7 mb-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="badge-lav-mint text-[11px] font-extrabold px-3 py-1 rounded-full">SBTET C-26 CURRICULUM</span>
+                <h2 class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  Automobile Engineering Subject Hub
+                </h2>
+                <p class="text-xs sm:text-sm text-orange-100/80 mt-1">
+                  Toggle between courses directly taught by <strong class="text-white">G. Boaz</strong> or browse the full C-26 curriculum. Click any card to morph open units, COs, and formulas.
+                </p>
+              </div>
+
+              <!-- Search Input -->
+              <div class="relative w-full md:w-72">
+                <input
+                  id="subjectSearch"
+                  type="text"
+                  placeholder="Search code (26AE...), topic..."
+                  oninput="renderSubjects()"
+                  class="glass-input w-full rounded-full pl-10 pr-4 py-2.5 text-sm"
+                />
+                <svg class="w-4 h-4 text-orange-100/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Controls Row: Teaching Scope Toggle + Semester Filter Pills -->
+            <div class="mt-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+              <!-- Semester Filter Pills with Morphing Slider -->
+              <div id="semesterFilterBar" class="smoked-glass-sub rounded-full p-1 relative inline-flex items-center flex-wrap gap-0.5 self-start">
+                <div id="filterSlider" class="filter-pill-slider" aria-hidden="true"></div>
+                <button type="button" data-sem="All" class="sem-tab relative z-10 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white cursor-pointer">All</button>
+                <button type="button" data-sem="I Year" class="sem-tab relative z-10 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 cursor-pointer">I Year</button>
+                <button type="button" data-sem="Sem III" class="sem-tab relative z-10 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 cursor-pointer">Sem III</button>
+                <button type="button" data-sem="Sem IV" class="sem-tab relative z-10 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 cursor-pointer">Sem IV</button>
+                <button type="button" data-sem="Sem V" class="sem-tab relative z-10 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 cursor-pointer">Sem V</button>
+                <button type="button" data-sem="Sem VI" class="sem-tab relative z-10 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 cursor-pointer">Sem VI</button>
+              </div>
+
+              <!-- Scope Toggle: Taught by G. Boaz vs All C-26 -->
+              <div class="flex flex-wrap items-center gap-2.5">
+                <div class="inline-flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    id="scopeBtnMine"
+                    onclick="setFacultyScope('mine')"
+                    class="btn-pastel-mint-rose px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+                  >
+                    Taught by G. Boaz (7)
+                  </button>
+                  <button
+                    type="button"
+                    id="scopeBtnAll"
+                    onclick="setFacultyScope('all')"
+                    class="smoked-glass-sub px-3.5 py-1.5 rounded-full text-xs font-semibold text-orange-100 cursor-pointer"
+                  >
+                    Full C-26 Curriculum
+                  </button>
+                </div>
+                <span id="subjectCountLabel" class="text-xs font-mono text-orange-100/80">Showing 7 subjects</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subject Cards Grid -->
+          <div id="subjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 3: STUDENT NOTICE BOARD & DEADLINES
+             =============================================================== -->
+        <section id="slide-notices" class="ppt-slide" aria-label="Student Notice Board and Deadlines">
+          <div class="smoked-glass rounded-[28px] p-5 sm:p-7 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="badge-coral-lav text-[11px] font-extrabold px-3 py-1 rounded-full">DEPARTMENT DISPATCH</span>
+              <h2 class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Student Notice Board &amp; Lab Guidelines
+              </h2>
+              <p class="text-xs sm:text-sm text-orange-100/80 mt-1">
+                Active lab submissions, unit test scopes, and practical guidelines. Click any card to unroll its instruction checklist.
+              </p>
+            </div>
+
+            <!-- Notice Filter Chips -->
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setNoticeFilter('ALL')" data-nfilter="ALL" class="notice-filter-btn btn-pastel-lav-peach px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer">All Notices</button>
+              <button type="button" onclick="setNoticeFilter('LAB')" data-nfilter="LAB" class="notice-filter-btn smoked-glass-sub px-3.5 py-2 rounded-full text-xs font-semibold text-orange-50 cursor-pointer">Lab Submissions</button>
+              <button type="button" onclick="setNoticeFilter('UNIT TEST')" data-nfilter="UNIT TEST" class="notice-filter-btn smoked-glass-sub px-3.5 py-2 rounded-full text-xs font-semibold text-orange-50 cursor-pointer">Unit Tests</button>
+              <button type="button" onclick="setNoticeFilter('PROJECT')" data-nfilter="PROJECT" class="notice-filter-btn smoked-glass-sub px-3.5 py-2 rounded-full text-xs font-semibold text-orange-50 cursor-pointer">Projects &amp; Training</button>
+            </div>
+          </div>
+
+          <div id="noticesList" class="space-y-4"></div>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 4: INTERACTIVE ENGINEERING CALCULATORS FOR STUDENTS
+             =============================================================== -->
+        <section id="slide-calculator" class="ppt-slide" aria-label="Interactive Engineering Calculators">
+          <div class="smoked-glass rounded-[28px] p-5 sm:p-7 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="badge-mint-rose text-[11px] font-extrabold px-3 py-1 rounded-full">LAB &amp; TUTORIAL VERIFIER</span>
+              <h2 class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Interactive Engineering Calculators
+              </h2>
+              <p class="text-xs sm:text-sm text-orange-100/80 mt-1">
+                Verify your EAE, SOM &amp; Fluid Mechanics (26AE403T), and Engineering Mechanics numericals live with dynamic diagrams.
+              </p>
+            </div>
+
+            <!-- Calculator Mode Switcher (3 Tools) -->
+            <div id="calcModeBar" class="smoked-glass-sub rounded-full p-1 relative inline-flex items-center flex-wrap self-start lg:self-auto">
+              <div id="calcSlider" class="calc-pill-slider" aria-hidden="true"></div>
+              <button type="button" data-calc="ic" class="calc-tab relative z-10 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-white cursor-pointer">
+                IC Engine &amp; CR
+              </button>
+              <button type="button" data-calc="som" class="calc-tab relative z-10 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 cursor-pointer">
+                SOM Stress &amp; Strain
+              </button>
+              <button type="button" data-calc="force" class="calc-tab relative z-10 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-orange-100/80 cursor-pointer">
+                Force &amp; Sine Rule
+              </button>
+            </div>
+          </div>
+
+          <!-- CALCULATOR A: IC ENGINE SWEPT VOLUME & COMPRESSION RATIO -->
+          <div id="calc-panel-ic" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Inputs -->
+            <div class="lg:col-span-5 smoked-glass rounded-[28px] p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">Cylinder Parameters (EAE / Lab)</h3>
+                <button type="button" onclick="resetICCalc()" class="text-xs font-semibold text-emerald-200 hover:text-white cursor-pointer">Reset</button>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <label for="icBore" class="text-orange-100/90">Cylinder Bore (D)</label>
+                  <span class="font-mono text-emerald-200"><span id="icBoreVal">82</span> mm</span>
+                </div>
+                <input id="icBore" type="range" min="40" max="150" step="1" value="82" oninput="updateICCalc()" class="pastel-range" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <label for="icStroke" class="text-orange-100/90">Piston Stroke (L)</label>
+                  <span class="font-mono text-emerald-200"><span id="icStrokeVal">90</span> mm</span>
+                </div>
+                <input id="icStroke" type="range" min="40" max="170" step="1" value="90" oninput="updateICCalc()" class="pastel-range" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <label for="icVc" class="text-orange-100/90">Clearance Volume (V<sub>c</sub>)</label>
+                  <span class="font-mono text-emerald-200"><span id="icVcVal">52</span> cc</span>
+                </div>
+                <input id="icVc" type="range" min="15" max="180" step="1" value="52" oninput="updateICCalc()" class="pastel-range" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="icCyl" class="block text-xs font-semibold text-orange-100/90 mb-1.5">No. of Cylinders (n)</label>
+                  <input id="icCyl" type="number" min="1" max="12" value="4" oninput="updateICCalc()" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-mono" />
+                </div>
+                <div>
+                  <label for="icRpm" class="block text-xs font-semibold text-orange-100/90 mb-1.5">Engine Speed (RPM)</label>
+                  <input id="icRpm" type="number" min="500" max="9000" step="100" value="3000" oninput="updateICCalc()" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-mono" />
+                </div>
+              </div>
+
+              <div class="smoked-glass-sub rounded-2xl p-4 text-xs font-mono text-orange-100/85 space-y-1.5">
+                <div>V<sub>s</sub> = (&pi;/4) &middot; D&sup2; &middot; L / 1000 (cc)</div>
+                <div>r = (V<sub>s</sub> + V<sub>c</sub>) / V<sub>c</sub></div>
+                <div>V<sub>p,mean</sub> = 2 &middot; L &middot; N / (60 &middot; 1000) (m/s)</div>
+              </div>
+            </div>
+
+            <!-- Live Outputs & Dynamic Cylinder SVG -->
+            <div class="lg:col-span-7 smoked-glass rounded-[28px] p-6 flex flex-col justify-between gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                <div class="sm:col-span-7 grid grid-cols-2 gap-3">
+                  <div class="smoked-glass-sub rounded-2xl p-4">
+                    <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Swept Vol (1 Cyl)</div>
+                    <div id="outVs" class="text-xl sm:text-2xl font-extrabold text-pastel-grad font-mono mt-1">475.29 cc</div>
+                  </div>
+                  <div class="smoked-glass-sub rounded-2xl p-4">
+                    <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Compression Ratio</div>
+                    <div id="outCr" class="text-xl sm:text-2xl font-extrabold text-pastel-grad font-mono mt-1">10.14 : 1</div>
+                  </div>
+                  <div class="smoked-glass-sub rounded-2xl p-4">
+                    <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Total Engine CC</div>
+                    <div id="outTotalDisp" class="text-lg sm:text-xl font-bold text-white font-mono mt-1">1901.2 cc</div>
+                  </div>
+                  <div class="smoked-glass-sub rounded-2xl p-4">
+                    <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Mean Piston Speed</div>
+                    <div id="outPistonSpeed" class="text-lg sm:text-xl font-bold text-white font-mono mt-1">9.00 m/s</div>
+                  </div>
+                  <div class="col-span-2 smoked-glass-sub rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-orange-100/80">Classification:</span>
+                    <span id="outEngineType" class="badge-apricot-mint text-xs font-extrabold px-3 py-1 rounded-full">SI Petrol · Under-Square</span>
+                  </div>
+                </div>
+
+                <div class="sm:col-span-5 smoked-glass-sub rounded-2xl p-4 flex flex-col items-center justify-center">
+                  <div class="text-[11px] font-mono text-orange-100/75 mb-2 uppercase tracking-wider">Live Cylinder Diagram</div>
+                  <svg id="icDiagramSvg" viewBox="0 0 180 210" class="w-full max-w-[180px] h-auto" aria-label="Dynamic IC Engine Cylinder Diagram"></svg>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15">
+                <p id="icFormulaNote" class="text-xs text-orange-100/80 font-mono">
+                  L/D = 1.10 · Ideal Otto Eff (&gamma;=1.4): 60.4%
+                </p>
+                <button type="button" onclick="copyICSolution()" class="btn-pastel-lav-peach px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+                  Copy Step-by-Step Result
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CALCULATOR B: SOM SIMPLE STRESS, STRAIN & ELONGATION (26AE403T) -->
+          <div id="calc-panel-som" class="hidden grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 smoked-glass rounded-[28px] p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">Axial Bar Parameters (26AE403T)</h3>
+                <button type="button" onclick="resetSOMCalc()" class="text-xs font-semibold text-emerald-200 hover:text-white cursor-pointer">Reset</button>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <label for="somLoad" class="text-orange-100/90">Axial Tensile Load (P)</label>
+                  <span class="font-mono text-emerald-200"><span id="somLoadVal">45</span> kN</span>
+                </div>
+                <input id="somLoad" type="range" min="5" max="250" step="5" value="45" oninput="updateSOMCalc()" class="pastel-range" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <label for="somDia" class="text-orange-100/90">Circular Bar Diameter (d)</label>
+                  <span class="font-mono text-emerald-200"><span id="somDiaVal">20</span> mm</span>
+                </div>
+                <input id="somDia" type="range" min="8" max="80" step="1" value="20" oninput="updateSOMCalc()" class="pastel-range" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <label for="somLen" class="text-orange-100/90">Original Length (L)</label>
+                  <span class="font-mono text-emerald-200"><span id="somLenVal">1000</span> mm</span>
+                </div>
+                <input id="somLen" type="range" min="200" max="3000" step="50" value="1000" oninput="updateSOMCalc()" class="pastel-range" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="somE" class="block text-xs font-semibold text-orange-100/90 mb-1.5">Young's Modulus E (GPa)</label>
+                  <input id="somE" type="number" min="40" max="300" step="5" value="200" oninput="updateSOMCalc()" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-mono" />
+                </div>
+                <div>
+                  <label for="somNu" class="block text-xs font-semibold text-orange-100/90 mb-1.5">Poisson's Ratio (&mu;)</label>
+                  <input id="somNu" type="number" min="0.15" max="0.45" step="0.01" value="0.30" oninput="updateSOMCalc()" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-mono" />
+                </div>
+              </div>
+
+              <div class="smoked-glass-sub rounded-2xl p-4 text-xs font-mono text-orange-100/85 space-y-1.5">
+                <div>&sigma; = P / A (MPa) · &delta;L = (P &middot; L) / (A &middot; E)</div>
+                <div>G = E / [2(1 + &mu;)] · K = E / [3(1 &minus; 2&mu;)]</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 smoked-glass rounded-[28px] p-6 flex flex-col justify-between gap-5">
+              <div class="grid grid-cols-2 sm:grid-cols-2 gap-3">
+                <div class="smoked-glass-sub rounded-2xl p-4">
+                  <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Axial Stress (&sigma;)</div>
+                  <div id="outSomStress" class="text-xl sm:text-2xl font-extrabold text-pastel-grad font-mono mt-1">143.24 MPa</div>
+                </div>
+                <div class="smoked-glass-sub rounded-2xl p-4">
+                  <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Elongation (&delta;L)</div>
+                  <div id="outSomDeltaL" class="text-xl sm:text-2xl font-extrabold text-pastel-grad font-mono mt-1">0.716 mm</div>
+                </div>
+                <div class="smoked-glass-sub rounded-2xl p-4">
+                  <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Modulus of Rigidity (G)</div>
+                  <div id="outSomG" class="text-lg sm:text-xl font-bold text-white font-mono mt-1">76.92 GPa</div>
+                </div>
+                <div class="smoked-glass-sub rounded-2xl p-4">
+                  <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Bulk Modulus (K)</div>
+                  <div id="outSomK" class="text-lg sm:text-xl font-bold text-white font-mono mt-1">166.67 GPa</div>
+                </div>
+              </div>
+
+              <!-- Dynamic Axial Tension Bar Visual -->
+              <div class="smoked-glass-sub rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-mono text-orange-100/75 uppercase tracking-wider">Axial Elongation &amp; Lateral Contraction Visual</span>
+                  <span id="outSomStrain" class="text-xs font-mono text-emerald-200">Strain e = 0.000716</span>
+                </div>
+                <svg id="somDiagramSvg" viewBox="0 0 420 96" class="w-full h-auto" aria-label="Axial Bar Tension Diagram"></svg>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15">
+                <p id="somExtraNote" class="text-xs font-mono text-orange-100/80">
+                  Cross-Section Area A = 314.16 mm&sup2; · Lateral &delta;d = -0.0043 mm
+                </p>
+                <button type="button" onclick="copySOMSolution()" class="btn-pastel-aqua-lav px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+                  Copy SOM Solution
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CALCULATOR C: RESULTANT FORCE & SINE RULE SOLVER -->
+          <div id="calc-panel-force" class="hidden grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 smoked-glass rounded-[28px] p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">Concurrent Forces</h3>
+                <button type="button" onclick="resetForceCalc()" class="text-xs font-semibold text-emerald-200 hover:text-white cursor-pointer">Reset</button>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <label for="forceF1" class="text-orange-100/90">Force F<sub>1</sub> (Horizontal Reference)</label>
+                  <span class="font-mono text-emerald-200"><span id="forceF1Val">120</span> N</span>
+                </div>
+                <input id="forceF1" type="range" min="10" max="500" step="5" value="120" oninput="updateForceCalc()" class="pastel-range" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <label for="forceF2" class="text-orange-100/90">Force F<sub>2</sub></label>
+                  <span class="font-mono text-emerald-200"><span id="forceF2Val">85</span> N</span>
+                </div>
+                <input id="forceF2" type="range" min="10" max="500" step="5" value="85" oninput="updateForceCalc()" class="pastel-range" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <label for="forceTheta" class="text-orange-100/90">Included Angle (&theta;)</label>
+                  <span class="font-mono text-emerald-200"><span id="forceThetaVal">60</span>&deg;</span>
+                </div>
+                <input id="forceTheta" type="range" min="5" max="175" step="1" value="60" oninput="updateForceCalc()" class="pastel-range" />
+              </div>
+
+              <div class="smoked-glass-sub rounded-2xl p-4 text-xs font-mono text-orange-100/85 space-y-1.5">
+                <div>R = &radic;(F<sub>1</sub>&sup2; + F<sub>2</sub>&sup2; + 2&middot;F<sub>1</sub>&middot;F<sub>2</sub>&middot;cos&theta;)</div>
+                <div>tan&alpha; = (F<sub>2</sub>&middot;sin&theta;) / (F<sub>1</sub> + F<sub>2</sub>&middot;cos&theta;)</div>
+                <div>Sine Rule: R / sin(180&deg;&minus;&theta;) = F<sub>2</sub> / sin&alpha;</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 smoked-glass rounded-[28px] p-6 flex flex-col justify-between gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                <div class="sm:col-span-6 space-y-3">
+                  <div class="smoked-glass-sub rounded-2xl p-4">
+                    <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Resultant Magnitude (R)</div>
+                    <div id="outR" class="text-2xl font-extrabold text-pastel-grad font-mono mt-1">178.40 N</div>
+                  </div>
+                  <div class="smoked-glass-sub rounded-2xl p-4">
+                    <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Direction Angle (&alpha; from F<sub>1</sub>)</div>
+                    <div id="outAlpha" class="text-2xl font-extrabold text-pastel-grad font-mono mt-1">24.37&deg;</div>
+                  </div>
+                  <div class="smoked-glass-sub rounded-2xl p-4">
+                    <div class="text-[11px] uppercase tracking-wider text-orange-100/75 font-semibold">Sine Rule Ratio Check</div>
+                    <div id="outSineCheck" class="text-sm font-bold text-emerald-200 font-mono mt-1">206.0 N = 206.0 N (Verified)</div>
+                  </div>
+                </div>
+
+                <div class="sm:col-span-6 smoked-glass-sub rounded-2xl p-4 flex flex-col items-center justify-center">
+                  <div class="text-[11px] font-mono text-orange-100/75 mb-2 uppercase tracking-wider">Force Parallelogram</div>
+                  <svg id="forceDiagramSvg" viewBox="0 0 260 200" class="w-full h-auto" aria-label="Dynamic Resultant Force Vector Diagram"></svg>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15">
+                <p id="forceComponentsNote" class="text-xs font-mono text-orange-100/80">
+                  &Sigma;Fx = 162.50 N · &Sigma;Fy = 73.61 N
+                </p>
+                <button type="button" onclick="copyForceSolution()" class="btn-pastel-mint-rose px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+                  Copy Vector Solution
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 5: STUDENT PROJECTS & FACULTY PROFILE
+             =============================================================== -->
+        <section id="slide-profile" class="ppt-slide" aria-label="Student Projects and Faculty Profile">
+          <!-- Student Fabrication & CAD Projects -->
+          <div class="smoked-glass rounded-[28px] p-5 sm:p-7 mb-6">
+            <span class="badge-apricot-mint text-[11px] font-extrabold px-3 py-1 rounded-full">WORKSHOP &amp; CAD SHOWCASE</span>
+            <h2 class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Student Fabrication &amp; CAD Projects (26AE509P)
+            </h2>
+            <p class="text-xs sm:text-sm text-orange-100/80 mt-1">
+              Click any diploma project card to morph open full fabrication specifications, CAD modules, and workshop outcomes.
+            </p>
+          </div>
+
+          <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-7"></div>
+
+          <!-- Faculty Profile, Office Hours & Student Message Card -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Faculty Identity & Office Hours -->
+            <div class="lg:col-span-7 smoked-glass rounded-[28px] p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-6 border-b border-white/15">
+                <div class="w-16 h-16 rounded-2xl badge-coral-lav flex items-center justify-center text-2xl font-extrabold shadow-lg shrink-0">
+                  GB
+                </div>
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white">G. Boaz</h3>
+                  <p class="text-sm font-semibold text-orange-100/90">Lecturer in Automobile Engineering</p>
+                  <p class="text-xs font-semibold text-emerald-200/95 mt-0.5">B.Tech, Mechanical Engineering · JNTUK Vizianagaram</p>
+                  <p class="text-xs text-orange-100/75 mt-0.5">Government Polytechnic, Vijayawada · Andhra Pradesh</p>
+                </div>
+              </div>
+
+              <!-- Focus Areas (Exact Taught Subjects) -->
+              <div class="mt-5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-orange-100/75 mb-3">Courses &amp; Labs Handled (C-26)</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge-coral-lav px-3 py-1.5 rounded-full text-xs font-bold">Elements of Automobile Engg (26AE105T)</span>
+                  <span class="badge-mint-rose px-3 py-1.5 rounded-full text-xs font-bold">Strength of Materials &amp; FM (26AE403T)</span>
+                  <span class="badge-apricot-mint px-3 py-1.5 rounded-full text-xs font-bold">Industrial &amp; Transport Mgmt / MTO (26AE501T)</span>
+                  <span class="badge-lav-mint px-3 py-1.5 rounded-full text-xs font-bold">Computer &amp; Digital Skills (26AE110L)</span>
+                  <span class="smoked-glass-sub px-3 py-1.5 rounded-full text-xs font-semibold text-orange-50">Vehicle Diagnosis &amp; IC Engine Testing Lab (26AE408L)</span>
+                  <span class="smoked-glass-sub px-3 py-1.5 rounded-full text-xs font-semibold text-orange-50">CAD Labs I &amp; II (26AE308L / 26AE508L)</span>
+                </div>
+              </div>
+
+              <!-- Weekly Office Hours -->
+              <div class="mt-6">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-orange-100/75 mb-3">Student Consultation &amp; Lab Hours</h4>
+                <div class="space-y-2.5">
+                  <div class="smoked-glass-sub rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <span class="font-semibold text-white">Monday – Wednesday</span>
+                    <span class="font-mono text-emerald-200">03:30 PM – 04:45 PM · Auto Staff Room</span>
+                  </div>
+                  <div class="smoked-glass-sub rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <span class="font-semibold text-white">Thursday – Friday</span>
+                    <span class="font-mono text-emerald-200">02:00 PM – 04:00 PM · CAD / Diagnostics Lab</span>
+                  </div>
+                  <div class="smoked-glass-sub rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <span class="font-semibold text-white">Saturday (Project Mentorship)</span>
+                    <span class="font-mono text-emerald-200">10:30 AM – 12:30 PM · Fabrication Bay</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student Doubt & Contact Card -->
+            <div class="lg:col-span-5 smoked-glass rounded-[28px] p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <span class="badge-lav-mint text-[11px] font-extrabold px-2.5 py-1 rounded-full">STUDENT DESK</span>
+                <h3 class="mt-2.5 text-xl font-extrabold text-white">Ask a Doubt or Request Notes</h3>
+                <p class="text-xs text-orange-100/80 mt-1">
+                  Have a question on SOM numericals, CAD assemblies, OBD-II lab logs, or C-26 syllabus units? Log your query below.
+                </p>
+
+                <form id="studentContactForm" onsubmit="handleContactSubmit(event)" class="mt-5 space-y-3.5">
+                  <div>
+                    <label for="stuName" class="block text-xs font-semibold text-orange-100/85 mb-1">Student Name</label>
+                    <input id="stuName" type="text" required placeholder="e.g., K. Sai Teja" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label for="stuPin" class="block text-xs font-semibold text-orange-100/85 mb-1">PIN / Roll No.</label>
+                      <input id="stuPin" type="text" required placeholder="PIN-AU-018" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-mono" />
+                    </div>
+                    <div>
+                      <label for="stuSem" class="block text-xs font-semibold text-orange-100/85 mb-1">Year / Semester</label>
+                      <select id="stuSem" class="glass-input w-full rounded-2xl px-3 py-2.5 text-sm">
+                        <option value="I Year" class="text-slate-900">I Year</option>
+                        <option value="Sem III" class="text-slate-900">Sem III</option>
+                        <option value="Sem IV" class="text-slate-900">Sem IV</option>
+                        <option value="Sem V" class="text-slate-900">Sem V</option>
+                        <option value="Sem VI" class="text-slate-900">Sem VI</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="stuMsg" class="block text-xs font-semibold text-orange-100/85 mb-1">Question / Topic</label>
+                    <textarea id="stuMsg" rows="3" required placeholder="Enter your lab query, formula doubt, or project update..." class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm resize-none"></textarea>
+                  </div>
+                  <button type="submit" class="btn-pastel-lav-peach w-full py-3 rounded-full text-sm font-bold cursor-pointer">
+                    Send Student Query
+                  </button>
+                </form>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-orange-100/80">
+                <span>Dept. of Automobile Engineering</span>
+                <button type="button" onclick="copyText('gboaz.auto@gptvijayawada.edu.in', 'Faculty email copied!')" class="font-mono text-emerald-200 hover:text-white underline cursor-pointer">
+                  Copy Email
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Dynamic Footer (Year Auto-Updates via JavaScript) -->
+      <footer class="mt-10">
+        <div class="smoked-glass rounded-full px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-orange-100/80">
+          <span>&copy; <span id="dynamicYear"></span> G. Boaz · Dept. of Automobile Engineering, Government Polytechnic, Vijayawada</span>
+          <span class="font-mono text-orange-50/75">B.Tech (Mech), JNTUK Vizianagaram · SBTET C-26 Hub</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       POWERPOINT MORPH EXPANSION DRAWER / MODAL (TRUE FLIP GEOMETRY)
+       ===================================================================== -->
+  <div id="morphBackdrop" class="morph-backdrop" role="dialog" aria-modal="true" aria-labelledby="morphModalTitle" onclick="if(event.target === this) closeMorphModal()">
+    <div id="morphDialog" class="morph-dialog smoked-glass p-6 sm:p-8">
+      <div id="morphContent"></div>
+    </div>
+  </div>
+
+  <!-- Custom Smoked-Glass Toast Notification (Never alert()) -->
+  <div id="glassToast" class="glass-toast smoked-glass rounded-2xl px-4 py-3 flex items-center gap-3 max-w-sm" role="status" aria-live="polite">
+    <span class="w-2.5 h-2.5 rounded-full badge-mint-rose shrink-0"></span>
+    <span id="toastMessage" class="text-xs sm:text-sm font-semibold text-white">Action completed.</span>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION DATA & INTERACTION ENGINE
+       (Authentic AP SBTET C-26 Diploma in Automobile Engineering Syllabus)
+       ===================================================================== -->
+  <script>
+    /* ---------------------------------------------------------------------
+       1. EDITABLE C-26 CURRICULUM DATA: SUBJECTS
+       - Set `taughtByMe: true` for courses handled directly by G. Boaz.
+       - To link a Google Drive PDF later, add `url: 'https://drive.google.com/...'`
+         inside any unit object!
+       --------------------------------------------------------------------- */
+    const SUBJECTS = [
+      /* ==================== TAUGHT BY G. BOAZ (7 COURSES) ==================== */
+      {
+        id: '26AE105T',
+        code: '26AE105T',
+        semester: 'I Year',
+        taughtByMe: true,
+        type: 'Theory',
+        title: 'Elements of Automobile Engineering (EAE)',
+        badgeClass: 'badge-coral-lav',
+        credits: '6 Credits · 180 Periods · FA 30 / SA 70',
+        summary: 'Foundational C-26 course covering automobile history, 2-stroke & 4-stroke SI/CI engines, fuel/cooling/lubrication systems, transmission, electricals, chassis, steering, brakes & suspension.',
+        lecturerNote: 'Unit Test-I covers LOs 1.1–3.8, Unit Test-II covers 3.9–5.5, and Unit Test-III covers 5.6–7.12. Practice neat labelled line diagrams for every engine and braking system.',
+        labManual: 'EAE System Layouts & Component Identification Study Guide',
+        units: [
+          { num: 'Unit 1', title: 'Introduction — History, Developments & Recent Trends in Automobiles', pages: '8 Periods', size: '3 Marks' },
+          { num: 'Unit 2', title: 'Engines — IC vs EC, Components, 2-Stroke & 4-Stroke Petrol/Diesel', pages: '36 Periods', size: '22 Marks' },
+          { num: 'Unit 3', title: 'Basics of Engine Systems — Inlet/Exhaust, Fuel, Cooling & Lubrication', pages: '36 Periods', size: '19 Marks' },
+          { num: 'Unit 4', title: 'Basics of Transmission System — Clutch, Gearbox, Differential & Axles', pages: '30 Periods', size: '14 Marks' },
+          { num: 'Unit 5', title: 'Basics of Electrical System — Self-Motor, Alternator, Battery & Ignition', pages: '22 Periods', size: '11 Marks' },
+          { num: 'Unit 6', title: 'Basics of Chassis & Body — Frame Layouts, Loads & Car Body Types', pages: '12 Periods', size: '6 Marks' },
+          { num: 'Unit 7', title: 'Basics of Steering, Braking (Mech/Hyd) & Suspension Systems', pages: '36 Periods', size: '19 Marks' },
+        ],
+        syllabus: [
+          'Construction & functions of cylinder block, liners, piston rings, connecting rod, crankshaft, camshaft, flywheel & valves.',
+          'Petrol & diesel fuel system layouts, simple carburetor, SAE lubricant grades, air vs water cooling.',
+          'Transmission layout, lead-acid battery, spark plug, chassis frame loads, steering gears, hydraulic brakes & leaf/coil springs.',
+        ],
+        formulas: [
+          { label: 'Swept Volume', eq: 'Vs = (π/4) · D² · L' },
+          { label: 'Compression Ratio', eq: 'r = (Vs + Vc) / Vc' },
+          { label: 'Total Volume', eq: 'Vt = Vs + Vc' },
+          { label: 'Pascal Law (Hyd. Brake)', eq: 'P = F1 / A1 = F2 / A2' },
+        ],
+      },
+      {
+        id: '26AE110L',
+        code: '26AE110L',
+        semester: 'I Year',
+        taughtByMe: true,
+        type: 'Practical',
+        title: 'Computer & Digital Skills Lab',
+        badgeClass: 'badge-lav-mint',
+        credits: '3 Credits · 90 Periods · FA 40 / SA 60',
+        summary: 'Hands-on digital literacy covering computer hardware/Windows OS, MS Word, MS Excel engineering lab reports & charts, MS PowerPoint presentations, plus AI, ML & Quantum Computing tools.',
+        lecturerNote: 'Unit Test-1 covers Tasks 1–12 (OS & Word), Unit Test-2 covers Tasks 13–32 (Excel & PPT), and Unit Test-3 covers Tasks 33–43 (AI, ML & Quantum Tools).',
+        labManual: 'Computer & Digital Skills 43-Exercise Practical Manual',
+        units: [
+          { num: 'Unit 1', title: 'Computer Hardware & Software Basics (CPU, RAM, SSD, Peripherals)', pages: '3 Periods', size: 'CO1' },
+          { num: 'Unit 2', title: 'Windows OS — Files, Folders, Accessories & System Diagnostics', pages: '3 Periods', size: 'CO1' },
+          { num: 'Unit 3', title: 'MS Word — Formatting, Tables, Mail Merge, Equations & Hyperlinks', pages: '18 Periods', size: 'CO2' },
+          { num: 'Unit 4', title: 'MS Excel — Formulas, SUMIF/COUNTIF, Sorting, Charts & Lab Reports', pages: '21 Periods', size: 'CO3' },
+          { num: 'Unit 5', title: 'MS PowerPoint — Master Slides, SmartArt, Charts, Media & Animations', pages: '18 Periods', size: 'CO4' },
+          { num: 'Unit 6', title: 'AI, ML & Quantum Computing Tools (ChatGPT, YOLO, Teachable Machine, Qubits)', pages: '27 Periods', size: 'CO5' },
+        ],
+        syllabus: [
+          'MS Word professional formatting, mail merge letters, and technical equation entry.',
+          'MS Excel automated calculation sheets, conditional functions, technical charts & automobile lab report templates.',
+          'Modern AI tools (prompting, CNN/YOLO object detection, paraphrasing, STT), ML workflows & Qubit Dirac notation (|0⟩, |1⟩, Pauli-X, Hadamard, CNOT).',
+        ],
+        formulas: [
+          { label: 'Excel Conditional Sum', eq: '=SUMIF(range, criteria, sum_range)' },
+          { label: 'Excel Auto Average', eq: '=AVERAGE(B2:B15)' },
+          { label: 'Qubit Superposition', eq: '|ψ⟩ = α|0⟩ + β|1⟩,  |α|² + |β|² = 1' },
+        ],
+      },
+      {
+        id: '26AE308L',
+        code: '26AE308L',
+        semester: 'Sem III',
+        taughtByMe: true,
+        type: 'Practical',
+        title: 'CAD Lab – I',
+        badgeClass: 'badge-apricot-mint',
+        credits: '2 Credits · 90 Periods · FA 40 / SA 60',
+        summary: 'Parametric 2D sketching, geometric/dimensional constraints, 3D feature-based part modeling (Pad, Pocket, Revolve, Hole, Rib, Fillet, Shell, Boolean) and photorealistic automotive component rendering.',
+        lecturerNote: 'Verify that every 2D sketch turns fully constrained before switching to 3D Part Design. Complete the mini project modeling a brake caliper bracket, connecting rod, or wheel hub.',
+        labManual: 'CAD Lab-I 10-Experiment Part Modeling Manual (CATIA / Creo / Solid Edge)',
+        units: [
+          { num: 'Unit 1', title: 'Introduction to CAD Interface, Workbenches & 2D Sketching Environment', pages: '21 Periods', size: 'CO1' },
+          { num: 'Unit 2', title: 'Sketching Operations, Constraints & Transformations (Hex Nut, Brake Pad)', pages: '21 Periods', size: 'CO2' },
+          { num: 'Unit 3', title: 'Part Design — Pad, Pocket, Revolve, Hole, Rib, Slot, Fillet & Boolean Ops', pages: '24 Periods', size: 'CO3' },
+          { num: 'Unit 4', title: 'Material Application, Photorealistic Rendering & Automotive Mini Project', pages: '24 Periods', size: 'CO4' },
+        ],
+        syllabus: [
+          'Exp 1–4: CAD UI setup, 2D sketching of hex nut & spark plug gasket, full constraint diagnostics, mirror/trim/fillet of brake pad outline.',
+          'Exp 5–8: Piston extrusion, valve spring retainer revolve, connecting rod holes, piston skirt ribs, stiffeners, shelling & Boolean solids.',
+          'Exp 9–10: Steel material assignment, ray-traced spark plug shell rendering & automotive component mini project with 2D drawing sheet.',
+        ],
+        formulas: [
+          { label: 'Sketch DOF Check', eq: 'Fully Constrained ⇒ Remaining DOF = 0' },
+          { label: 'Parametric Scale', eq: 'Feature Dimension = f(Primary Parameter)' },
+          { label: 'Boolean Ops', eq: 'Union (Add) · Subtract (Remove) · Intersect' },
+        ],
+      },
+      {
+        id: '26AE403T',
+        code: '26AE403T',
+        semester: 'Sem IV',
+        taughtByMe: true,
+        type: 'Theory',
+        title: 'Strength of Materials & Fluid Mechanics',
+        badgeClass: 'badge-mint-rose',
+        credits: '4 Credits · 90 Periods · FA 30 / SA 70',
+        summary: 'Simple stresses & strains, elastic constants, centroids & MI of I/T/C/L sections, SFD & BMD for beams, fluid properties, manometers, Bernoulli’s theorem, Darcy friction loss, oil hydraulics & pneumatics.',
+        lecturerNote: 'Unit Test-I covers Units 1–3 (SOM: Stress-Strain, MI, SFD/BMD); Unit Test-II covers Units 4–7 (Fluid Mechanics, Hydraulics & Pneumatics). Verify axial bar math in our SOM Calculator!',
+        labManual: 'SOM & Fluid Mechanics Numerical Tutorial & Formula Bank',
+        units: [
+          { num: 'Unit 1', title: 'Simple Stresses & Strains — Hooke’s Law, Stepped Bars & Elastic Constants', pages: '17 Periods', size: '19 Marks' },
+          { num: 'Unit 2', title: 'Geometrical Properties — Centroid, MI & Radius of Gyration (I, T, C, L)', pages: '14 Periods', size: '14 Marks' },
+          { num: 'Unit 3', title: 'Shear Force (SFD) & Bending Moment Diagrams (BMD) for Beams', pages: '14 Periods', size: '14 Marks' },
+          { num: 'Unit 4', title: 'Properties of Fluids, Pascal’s Law, Pressure & Manometers', pages: '14 Periods', size: '14 Marks' },
+          { num: 'Unit 5', title: 'Flow of Fluids — Continuity, Bernoulli’s Theorem, Reynolds No. & Darcy Loss', pages: '14 Periods', size: '14 Marks' },
+          { num: 'Unit 6', title: 'Oil Power Hydraulics (Gear/Vane Pumps) & Pneumatic Control Circuits', pages: '10 Periods', size: '11 Marks' },
+          { num: 'Unit 7', title: 'Hydraulic Machinery — Press, Jack, Lift, Crane & Hydraulic Ram', pages: '7 Periods', size: '8 Marks' },
+        ],
+        syllabus: [
+          'Stress-strain diagram for ductile materials, Factor of Safety, relationship between E, G, K and Poisson’s ratio (μ).',
+          'Parallel & perpendicular axis theorems for composite I, T, C and L sections; Cantilever & simply supported beam SFD/BMD with point & UDL.',
+          'Bourdon gauge, U-tube & differential manometers, HGL/TEL, maximum power transmission through pipes, hydraulic press/jack/lift/crane/ram.',
+        ],
+        formulas: [
+          { label: 'Axial Elongation', eq: 'δL = (P · L) / (A · E)' },
+          { label: 'Elastic Constants', eq: 'E = 2G(1 + μ) = 3K(1 - 2μ)' },
+          { label: 'Bernoulli Equation', eq: 'P/ρg + v²/2g + z = Constant' },
+          { label: 'Darcy Head Loss', eq: 'hf = (4 · f · L · V²) / (2 · g · d)' },
+        ],
+      },
+      {
+        id: '26AE408L',
+        code: '26AE408L',
+        semester: 'Sem IV',
+        taughtByMe: true,
+        type: 'Practical',
+        title: 'Vehicle Diagnosis & Controls Lab (IC Engine Testing & Diagnostics)',
+        badgeClass: 'badge-coral-lav',
+        credits: '1.5 Credits · 90 Periods · FA 40 / SA 60',
+        summary: 'Practical engine testing and modern diagnostics: engine sensors/actuators, OBD-II DTC scanning, live data & freeze frame, compression/leakage test, 5-gas emission analyzer, diesel smoke meter, EV/HEV diagnostics & hydraulic/pneumatic rigs.',
+        lecturerNote: 'Covers IC Engine testing (dry/wet compression, 5-gas analyzer, diesel HSU smoke meter) plus OBD-II scanning and fluid power trainers. Always log OEM specs alongside observed test values.',
+        labManual: 'Vehicle Diagnosis, IC Engine Testing & Fluid Controls 15-Experiment Manual',
+        units: [
+          { num: 'Exp 1–3', title: 'Sensors & Actuators (TPS, MAP, CKP, ECT), OBD-II DTCs & Live Data/Fuel Trim', pages: '18 Periods', size: 'CO1–CO2' },
+          { num: 'Exp 4–6', title: 'Battery/Alternator Load Test, Ignition Faults & Dry/Wet Engine Compression Test', pages: '18 Periods', size: 'CO3' },
+          { num: 'Exp 7–8', title: 'Petrol 5-Gas Emission Analyzer (CO, HC, NOx, CO₂, O₂) & Diesel HSU Smoke Meter', pages: '12 Periods', size: 'CO3' },
+          { num: 'Exp 9–10', title: 'Lighting/Horn Multimeter Diagnostics & EV/HEV High-Voltage Safety & BMS Scan', pages: '12 Periods', size: 'CO3–CO4' },
+          { num: 'Exp 11–15', title: 'Hydraulic Trainer, Load Holding, Jack Pressure, 4/2–4/3 DCV & Pneumatic FRL Circuit', pages: '30 Periods', size: 'CO5' },
+        ],
+        syllabus: [
+          'Retrieving & clearing OBD-II Diagnostic Trouble Codes (DTCs), interpreting Short-Term & Long-Term Fuel Trim.',
+          'Evaluating piston rings, valves & head gasket via dry/wet cylinder compression and leak-down testing.',
+          'Operating 5-gas exhaust analyzers & diesel smoke meters, EV/HEV HV PPE protocols, and assembling hydraulic/pneumatic actuator circuits.',
+        ],
+        formulas: [
+          { label: 'Fuel Trim Diagnosis', eq: 'Total Trim = STFT (%) + LTFT (%)' },
+          { label: 'Pascal Lift Pressure', eq: 'P = Load (N) / Piston Area (m²)' },
+          { label: 'Exhaust Compliance', eq: 'Check CO%, HC ppm & Diesel Opacity (HSU)' },
+        ],
+      },
+      {
+        id: '26AE501T',
+        code: '26AE501T',
+        semester: 'Sem V',
+        taughtByMe: true,
+        type: 'Theory',
+        title: 'Industrial & Transport Management (IM & MTO)',
+        badgeClass: 'badge-apricot-mint',
+        credits: '4 Credits · 90 Periods · FA 30 / SA 70',
+        summary: 'Combines Industrial Management & Motor Transport Organization (MTO): scientific management, organization structures, CPM/PERT scheduling, EOQ & ABC inventory, bus/crew scheduling, fare methods, telematics & entrepreneurship.',
+        lecturerNote: 'Unit Test-I covers LOs 1.1–4.5 (Industrial Mgmt, MTO Structure, CPM/PERT & Inventory); Unit Test-II covers LOs 4.6–6.12 (Maintenance, ERP, Transport Operations & Entrepreneurship).',
+        labManual: 'CPM/PERT Network Diagrams, EOQ & Transport Scheduling Workbook',
+        units: [
+          { num: 'Unit 1', title: 'Principles & Functions of Industrial Management (F.W. Taylor & Skills)', pages: '10 Periods', size: 'CO1' },
+          { num: 'Unit 2', title: 'Organization Structure, OB & Motor Transport Organization (Ownership & Wings)', pages: '15 Periods', size: 'CO2' },
+          { num: 'Unit 3', title: 'Production Management — Layouts, Break-Even, CPM/PERT & Industrial Safety', pages: '10 Periods', size: 'CO3' },
+          { num: 'Unit 4', title: 'Materials & Maintenance Management — ABC, EOQ, E-Procurement, RFID & ERP', pages: '20 Periods', size: 'CO4' },
+          { num: 'Unit 5', title: 'Transport Management — City/Mofussil Ops, Bus & Crew Scheduling, Fares, IoT & TAT', pages: '20 Periods', size: 'CO4' },
+          { num: 'Unit 6', title: 'Entrepreneurship Development — MSME, PMEGP, MUDRA, Feasibility & Business Plan', pages: '15 Periods', size: 'CO5' },
+        ],
+        syllabus: [
+          'Line, staff & functional organizations; Motor Transport ownership (State, PSU, Private, Municipal) & administrative/traffic/engineering wings.',
+          'Break-even analysis, Critical Path Method (CPM) & PERT expected time numericals, workplace safety provisions.',
+          'EOQ & ABC inventory control, preventive vs scheduled maintenance, duty rosters, trip sheets, way bills, fare scales & smart telematics.',
+        ],
+        formulas: [
+          { label: 'Economic Order Qty', eq: 'EOQ = √(2 · D · Co / Ch)' },
+          { label: 'PERT Expected Time', eq: 'te = (to + 4·tm + tp) / 6' },
+          { label: 'Break-Even Point', eq: 'BEP (Units) = Fixed Cost / (SP - VC)' },
+          { label: 'PERT Variance', eq: 'σ² = [(tp - to) / 6]²' },
+        ],
+      },
+      {
+        id: '26AE508L',
+        code: '26AE508L',
+        semester: 'Sem V',
+        taughtByMe: true,
+        type: 'Practical',
+        title: 'CAD Lab – II (3D Assemblies & Production Drafting)',
+        badgeClass: 'badge-lav-mint',
+        credits: '2 Credits · 90 Periods · FA 40 / SA 60',
+        summary: '3D Assembly Design workbench constraints, clash/clearance analysis, exploded views & BOM generation for automotive assemblies (universal coupling, piston-connecting rod-crankshaft, screw jack) plus ASME/ISO 2D drafting sheets.',
+        lecturerNote: 'Ensure zero assembly interferences (clash check) before generating exploded views and Bills of Materials (BOM). Export final production sheets cleanly to PDF/DXF with GD&T symbols.',
+        labManual: 'CAD Lab-II Assembly Design & Drafting Workbench Manual',
+        units: [
+          { num: 'Unit 1', title: 'Introduction & Recap of 3D CAD Sketcher and Part Design Workbenches', pages: '10 Periods', size: 'CO1' },
+          { num: 'Unit 2', title: 'Assembly Design Workbench — Constraints, Clash Check, Exploded Views & BOM', pages: '15 Periods', size: 'CO2' },
+          { num: 'Unit 3', title: 'Assembly Lab — Nut/Bolt, Universal & Flange Couplings, Knuckle Joint, Piston-Crank', pages: '25 Periods', size: 'CO3' },
+          { num: 'Unit 4', title: 'Drafting Workbench — Orthographic, Section, Detail Views, GD&T & Title Blocks', pages: '15 Periods', size: 'CO4' },
+          { num: 'Unit 5', title: 'Drafting Lab — Fully Dimensioned Production Sheets & Exploded Assembly Drawings', pages: '25 Periods', size: 'CO5' },
+        ],
+        syllabus: [
+          '8 Core Assemblies: Nut & Bolt, Universal Coupling, Flange Coupling, Knuckle Joint, Piston with Rings/Gudgeon Pin, Connecting Rod, Screw Jack & Piston-ConRod-Crankshaft.',
+          'Assembly verification: coincidence, contact, offset, angle constraints, degrees of freedom & Smart Move.',
+          '6 Core Drafting Sheets: Orthographic, sectional & exploded 2D manufacturing drawings with fits, tolerances & BOM tables.',
+        ],
+        formulas: [
+          { label: 'Assembly Check', eq: 'Clash = 0 mm · Clearance ≥ Design Spec' },
+          { label: 'GD&T Callout', eq: 'Feature Control Frame → [Symbol | Tol | Datum]' },
+          { label: 'Export Formats', eq: '3D Exchange (.STEP/.IGES) · Print (.PDF/.DXF)' },
+        ],
+      },
+
+      /* ==================== FULL C-26 DEPARTMENTAL REFERENCE ==================== */
+      {
+        id: '26AE107D',
+        code: '26AE107D',
+        semester: 'I Year',
+        taughtByMe: false,
+        type: 'Drawing',
+        title: 'Engineering Drawing',
+        badgeClass: 'badge-mint-rose',
+        credits: '4 Credits · 180 Periods · FA 40 / SA 60',
+        summary: 'BIS SP-46 drawing conventions, freehand lettering, dimensioning, conics & engineering curves, projections of points/lines/planes/solids, orthographic views, sections, isometric views & surface development.',
+        lecturerNote: 'Departmental C-26 syllabus reference (14–16 drawing plates on A3 sheets).',
+        labManual: 'C-26 Engineering Drawing Plate Checklist (16 Plates)',
+        units: [
+          { num: 'Units 1–5', title: 'Instruments, Lettering, Dimensioning & Geometrical Constructions (Conics/Curves)', pages: '45 Periods', size: 'UT-I' },
+          { num: 'Units 6–8', title: 'Projections of Points, Lines, Planes, Solids & Orthographic Views', pages: '60 Periods', size: 'UT-II' },
+          { num: 'Units 9–11', title: 'Sections of Solids, Isometric Views & Development of Surfaces', pages: '72 Periods', size: 'UT-III' },
+        ],
+        syllabus: [
+          'Involute, cycloid, helix, ellipse, parabola & hyperbola constructions.',
+          'First-angle orthographic projection, full/half sectional views & hatching rules.',
+          'Isometric vs true scale and surface development of prisms, cylinders, cones, funnels & 90° elbows.',
+        ],
+        formulas: [
+          { label: 'Isometric Scale', eq: 'Isometric Length = 0.8165 × True Length' },
+        ],
+      },
+      {
+        id: '26AE108L',
+        code: '26AE108L',
+        semester: 'I Year',
+        taughtByMe: false,
+        type: 'Practical',
+        title: 'Automobile Laboratory – I',
+        badgeClass: 'badge-apricot-mint',
+        credits: '3 Credits · 120 Periods · FA 40 / SA 60',
+        summary: 'Workshop safety practices, tool & gauge identification, cut-model demonstration of 2S/4S engines, vehicle system component identification & precision measurement (Vernier, micrometers, dial bore gauge).',
+        lecturerNote: 'Departmental C-26 I Year practical syllabus reference (15 experiments).',
+        labManual: 'Automobile Laboratory-I Experiment Schedule',
+        units: [
+          { num: 'Mod 1–2', title: 'Workshop Safety & Identification of Tools, Equipment and Gauges', pages: '28 Periods', size: 'CO1' },
+          { num: 'Mod 3–5', title: 'IC Engine Cut Models (2S/4S) & Chassis/Transmission/Electrical Identification', pages: '68 Periods', size: 'CO2–CO4' },
+          { num: 'Mod 6', title: 'Precision Metrology — Vernier Caliper, Outside/Inside/Depth Micrometers & Bore Gauge', pages: '24 Periods', size: 'CO5' },
+        ],
+        syllabus: [
+          'Hands-on identification of cut-model engine parts and chassis sub-assemblies.',
+          'Least count calculation and dimensional inspection of automotive cylinder bores and shafts.',
+        ],
+        formulas: [
+          { label: 'Vernier Reading', eq: 'TR = MSR + (VSR × Least Count)' },
+        ],
+      },
+      {
+        id: '26AE301T',
+        code: '26AE301T',
+        semester: 'Sem III',
+        taughtByMe: false,
+        type: 'Theory',
+        title: 'Engineering Mechanics & Thermal Engineering',
+        badgeClass: 'badge-lav-mint',
+        credits: '4 Credits · 90 Periods · FA 30 / SA 70',
+        summary: 'Statics & force resolution, basic link mechanisms (4-bar & slider crank), belt/chain/gear power transmission, thermodynamics laws & processes, Carnot/Otto/Diesel air standard cycles & IC engine performance.',
+        lecturerNote: 'Departmental C-26 Sem III reference. Use our Resultant Force & IC Engine Calculators to verify statics and Otto cycle efficiency!',
+        labManual: 'Mechanics & Thermal Engineering Formula Reference',
+        units: [
+          { num: 'Units 1–3', title: 'Statics, Basic Link Mechanisms & Power Transmission (Belts, Chains, Gears)', pages: '47 Periods', size: '50 Marks' },
+          { num: 'Units 4–6', title: 'Thermodynamics Processes, Air Standard Cycles & IC Engine Performance (Morse Test)', pages: '43 Periods', size: '44 Marks' },
+        ],
+        syllabus: [
+          'Resolution/composition of forces, inversions of 4-bar & slider-crank chains, belt velocity ratio & gear trains.',
+          'NFEE, Isochoric/Isobaric/Isothermal/Adiabatic work done, Otto/Diesel air standard efficiency, Morse test & Heat Balance Sheet.',
+        ],
+        formulas: [
+          { label: 'Otto Efficiency', eq: 'η_otto = 1 - (1 / r^(γ-1))' },
+          { label: 'Belt Power', eq: 'P = (T1 - T2) · v (Watts)' },
+        ],
+      },
+      {
+        id: '26AE302T',
+        code: '26AE302T',
+        semester: 'Sem III',
+        taughtByMe: false,
+        type: 'Theory',
+        title: 'Automobile Transmission Systems',
+        badgeClass: 'badge-coral-lav',
+        credits: '4 Credits · 90 Periods · FA 30 / SA 70',
+        summary: 'Clutches (single/multi-plate, diaphragm, DCT), manual & automatic gearboxes (synchromesh, epicyclic, torque converter, iMT, CVT, DSG), propeller shafts, CV joints, axles, differentials & wheels/tyres.',
+        lecturerNote: 'Departmental C-26 Sem III core theory syllabus reference.',
+        labManual: 'Transmission Systems C-26 Syllabus Outline',
+        units: [
+          { num: 'Units 1–3', title: 'Clutches, Manual/Automatic Gearboxes (CVT/DSG/iMT) & Propeller Shaft/CV Joints', pages: '48 Periods', size: '55 Marks' },
+          { num: 'Units 4–6', title: 'Front & Rear Axles (Lift/Tandem), Differentials (LSD/EDL) & Wheels/Tyres (TPMS)', pages: '42 Periods', size: '39 Marks' },
+        ],
+        syllabus: [
+          'Single/multi-plate & diaphragm clutches, synchromesh/planetary gearboxes, torque converters & transfer cases.',
+          'Rzeppa/tripod CV joints, Hotchkiss & torque-tube drives, radial vs cross-ply tyre designations & retreading.',
+        ],
+        formulas: [
+          { label: 'Gear Ratio', eq: 'G = Z_driven / Z_driver = N_in / N_out' },
+        ],
+      },
+      {
+        id: '26AE303T',
+        code: '26AE303T',
+        semester: 'Sem III',
+        taughtByMe: false,
+        type: 'Theory',
+        title: 'Automobile Power Plant',
+        badgeClass: 'badge-mint-rose',
+        credits: '4 Credits · 90 Periods · FA 30 / SA 70',
+        summary: 'Detailed IC engine construction, i-VTEC valve mechanisms, combustion chambers, turbochargers (FGT/VGT/TSI), MPFI/GDI petrol injection, CRDI/EUI diesel injection, lubrication, cooling & combustion knock.',
+        lecturerNote: 'Departmental C-26 Sem III core theory syllabus reference.',
+        labManual: 'Automobile Power Plant C-26 Syllabus Outline',
+        units: [
+          { num: 'Units 1–3', title: 'Engine Construction (VTD, i-VTEC), Inlet/Exhaust (VGT/TSI) & Petrol EFI/MPFI/GDI', pages: '42 Periods', size: '39 Marks' },
+          { num: 'Units 4–6', title: 'Diesel CRDI/EUI Governors, Wet/Dry Sump Lubrication, Liquid Cooling & Fuels/Knock', pages: '48 Periods', size: '55 Marks' },
+        ],
+        syllabus: [
+          'Firing orders, valve timing diagrams, variable geometry turbochargers, intercoolers & piezo injectors.',
+          'ECU-controlled CRDI, full-flow vs bypass oil filters, wax-pellet thermostats, octane/cetane numbers & detonation.',
+        ],
+        formulas: [
+          { label: 'Stoichiometric A/F', eq: 'Petrol ≈ 14.7 : 1  (λ = 1.0)' },
+        ],
+      },
+      {
+        id: '26AE401T',
+        code: '26AE401T',
+        semester: 'Sem IV',
+        taughtByMe: false,
+        type: 'Theory',
+        title: 'Automobile Electrical & Electronics Engineering',
+        badgeClass: 'badge-lav-mint',
+        credits: '4 Credits · 90 Periods · FA 30 / SA 70',
+        summary: 'Automotive circuits, Li-ion/Na-S batteries, starters, alternators, CDI/COP ignition, LED/adaptive lighting, ECU sensors & actuators, CAN/LIN/MOST protocols, OBD-II, ADAS & Fire Detection Suppression Systems.',
+        lecturerNote: 'Departmental C-26 Sem IV theory syllabus reference (pairs closely with 26AE408L Vehicle Diagnosis Lab).',
+        labManual: 'Automotive Electrical & Electronics Syllabus Guide',
+        units: [
+          { num: 'Units 1–3', title: 'Basic Circuits, Batteries/Starters/Ignition/Alternator & Auxiliary Lighting/HVAC', pages: '48 Periods', size: '50 Marks' },
+          { num: 'Units 4–6', title: 'Automotive ECU/Sensors/Actuators, CAN/LIN/OBD-II & Modern Safety Electronics', pages: '42 Periods', size: '44 Marks' },
+        ],
+        syllabus: [
+          'Wiring harness color codes, relays, solenoids, Bendix drive, coil-on-plug ignition & HUD/multiplexed displays.',
+          'CAN/LIN/MOST communication buses, OBD-II DTC structure, TPMS, AEB, 360° camera & vehicle FDSS.',
+        ],
+        formulas: [
+          { label: 'Ohm’s Law & Power', eq: 'V = I · R   |   P = V · I' },
+        ],
+      },
+      {
+        id: '26AE402T',
+        code: '26AE402T',
+        semester: 'Sem IV',
+        taughtByMe: false,
+        type: 'Theory',
+        title: 'Automobile Chassis & Body Engineering',
+        badgeClass: 'badge-apricot-mint',
+        credits: '4 Credits · 90 Periods · FA 30 / SA 70',
+        summary: 'Steering geometry (Ackermann, camber/caster/toe, EPAS, 4WS), hydraulic/air/ABS/EBD/ESC brakes, independent & active/MR damper suspensions, EV/HEV body safety, HVAC/FATC & ADAS.',
+        lecturerNote: 'Departmental C-26 Sem IV theory syllabus reference.',
+        labManual: 'Chassis & Body Engineering Syllabus Guide',
+        units: [
+          { num: 'Units 1–3', title: 'Steering Geometry/EPAS, Braking Systems (ABS/EBD/ESC) & Independent/Air Suspension', pages: '45 Periods', size: '55 Marks' },
+          { num: 'Units 4–6', title: 'Body Design & EV Chassis Safety, Automotive Air Conditioning (FATC) & ADAS', pages: '45 Periods', size: '39 Marks' },
+        ],
+        syllabus: [
+          'Cornering force, self-aligning torque, tandem master cylinder, magnetorheological dampers & unitized EV battery crash frames.',
+          'Vapour compression AC, HEPA cabin quality, lane keep assist, adaptive cruise control & emergency brake assist.',
+        ],
+        formulas: [
+          { label: 'Stopping Distance', eq: 'S = V² / (2 · μ · g)' },
+        ],
+      },
+      {
+        id: '26AE502T',
+        code: '26AE502T',
+        semester: 'Sem V',
+        taughtByMe: false,
+        type: 'Theory',
+        title: 'Design of Machine Elements',
+        badgeClass: 'badge-coral-lav',
+        credits: '4 Credits · 90 Periods · FA 30 / SA 70',
+        summary: 'Design of bolts & nuts, solid/hollow shafts under torsion & bending, helical suspension springs, keys/splines/couplings, balancing & vibrations, Porter governor, flywheels & IC engine components.',
+        lecturerNote: 'Departmental C-26 Sem V theory syllabus reference.',
+        labManual: 'Machine Design Empirical Formula Reference',
+        units: [
+          { num: 'Units 1–3', title: 'Bolts & Nuts, Shafts & Springs (Torsion/Bending) and Keys & Couplings', pages: '44 Periods', size: '51 Marks' },
+          { num: 'Units 4–6', title: 'Balancing & Vibrations, Governors & Flywheels and Automobile Component Design', pages: '46 Periods', size: '43 Marks' },
+        ],
+        syllabus: [
+          'Pure torsion equation, combined bending/twisting equivalent torque, sunk keys, muff & flange couplings.',
+          'Single-plane mass balancing, Porter governor, flywheel turning moment & design of cylinder, piston, connecting rod & crankshaft.',
+        ],
+        formulas: [
+          { label: 'Torsion Equation', eq: 'T / J = τ / R = G·θ / L' },
+          { label: 'Equivalent Torque', eq: 'Te = √(M² + T²)' },
+        ],
+      },
+      {
+        id: '26AE503T',
+        code: '26AE503T',
+        semester: 'Sem V',
+        taughtByMe: false,
+        type: 'Theory',
+        title: 'Electric & Hybrid Electric Vehicles',
+        badgeClass: 'badge-mint-rose',
+        credits: '4 Credits · 90 Periods · FA 30 / SA 70',
+        summary: 'EV/HEV/FCEV/Solar subsystems, Li-ion/LFP/NiMH batteries, PEM fuel cells, ultracapacitors, BMS, BLDC/PMSM/SRM/induction propulsion drives, series/parallel hybrid drivetrains, regenerative braking & IP battery safety.',
+        lecturerNote: 'Departmental C-26 Sem V core theory syllabus reference (paired with 26AE507L EV Lab).',
+        labManual: 'EV & HEV Powertrain Architecture Guide',
+        units: [
+          { num: 'Units 1–3', title: 'EV/HEV Subsystems, Energy Storage (LFP/Fuel Cell/BMS) & Electric Propulsion Motors', pages: '54 Periods', size: '58 Marks' },
+          { num: 'Units 4–5', title: 'Hybrid Drivetrains (Series/Parallel/PHEV), Regenerative Braking & Crash/Fire Safety', pages: '36 Periods', size: '36 Marks' },
+        ],
+        syllabus: [
+          '7 operating modes of series hybrid and 5 modes of parallel hybrid drivetrains, torque/speed coupling.',
+          'CC/CV charging, PMBLDC vs PMSM vs SRM drives, IP ratings & battery crash load-path architectures.',
+        ],
+        formulas: [
+          { label: 'Battery Pack Energy', eq: 'E = V_nom · Ah / 1000 (kWh)' },
+        ],
+      },
+      {
+        id: '26AE601I',
+        code: '26AE601I',
+        semester: 'Sem VI',
+        taughtByMe: false,
+        type: 'Training',
+        title: 'Industrial Training (6 Months)',
+        badgeClass: 'badge-lav-mint',
+        credits: '6 Months (24 Weeks) · 300 Total Marks',
+        summary: 'Full-semester hands-on immersion in automotive manufacturing, service stations, diagnostics, or fabrication industries with dual industry-mentor and faculty assessment.',
+        lecturerNote: 'Minimum 90% attendance is mandatory. Evaluation: Assessment I at 12 weeks (120 M), Assessment II at 20–22 weeks (120 M), Final Summative at Institution (60 M: Report 20 + Demo 30 + Viva 10).',
+        labManual: 'C-26 Industrial Training Report Format & Rubrics',
+        units: [
+          { num: 'Phase 1', title: 'First Industry Assessment (After 12 Weeks) — Joint Mentor & Faculty Rubric', pages: '120 Marks', size: '40%' },
+          { num: 'Phase 2', title: 'Second Industry Assessment (After 20–22 Weeks) — Skill Set Progression', pages: '120 Marks', size: '40%' },
+          { num: 'Phase 3', title: 'Final Institution Summative — Training Report (20), Skill Demo (30) & Viva (10)', pages: '60 Marks', size: '20%' },
+        ],
+        syllabus: [
+          '6 Assessed Skill Sets: Technical/Analytical Skills, Drawing/CAD Reading, Tools & Safety, Troubleshooting/Dismantling, Quality Control & Soft/Recording Skills.',
+          '14-Section Standard Training Report: Certificates, Plant Layout, Equipment Observed, Tasks Executed & Problem-Solving Outcomes.',
+        ],
+        formulas: [
+          { label: 'Pass Requirement', eq: '≥ 50% in Industry Assessments AND ≥ 50% in Final Summative' },
+        ],
+      },
+    ];
+
+    /* ---------------------------------------------------------------------
+       2. EDITABLE NOTICE BOARD (EVERGREEN / DYNAMIC — ZERO HARDCODED YEARS)
+       --------------------------------------------------------------------- */
+    const NOTICES = [
+      {
+        id: 'n1',
+        status: 'LAB',
+        badgeClass: 'badge-coral-lav',
+        semester: 'Sem IV · 26AE408L',
+        schedule: 'Ongoing Term · Weekly Submission',
+        venue: 'Vehicle Diagnostics & IC Engine Testing Lab',
+        title: 'Vehicle Diagnosis & Controls Lab — OBD-II, Compression & Emission Logs',
+        summary: 'Sem IV students must maintain updated observation records for OBD-II DTC retrieval, dry/wet engine compression, 5-gas analyzer, and diesel smoke meter experiments.',
+        checklist: [
+          'Attach retrieved OBD-II DTC printout / freeze-frame table with fault root-cause notes.',
+          'Compare measured cylinder compression readings (bar/psi) across dry and wet tests.',
+          'Record Petrol 5-Gas (CO, HC, NOx, CO₂, O₂) and Diesel HSU opacity readings against BS-VI limits.',
+        ],
+      },
+      {
+        id: 'n2',
+        status: 'LAB',
+        badgeClass: 'badge-apricot-mint',
+        semester: 'Sem III & V · CAD Labs',
+        schedule: 'Before Internal Practical',
+        venue: 'CAD / CAM Studio',
+        title: 'CAD Lab – I (26AE308L) & CAD Lab – II (26AE508L) File & Sheet Submission',
+        summary: 'All students must organize their parametric part models, 3D automotive assemblies, and ASME/ISO 2D drafting sheets inside their designated lab folder.',
+        checklist: [
+          'Sem III (CAD-I): Verify 100% fully constrained sketches and submit the automotive component mini project.',
+          'Sem V (CAD-II): Run clash/interference checks on Piston-Connecting Rod-Crankshaft & Universal Coupling assemblies.',
+          'Export final orthographic/sectional sheets with title block and BOM table in PDF format.',
+        ],
+      },
+      {
+        id: 'n3',
+        status: 'UNIT TEST',
+        badgeClass: 'badge-lav-mint',
+        semester: 'I Year, Sem IV & V',
+        schedule: 'C-26 Unit Test Schedule',
+        venue: 'Automobile Dept. Lecture Halls',
+        title: 'Unit Test Syllabus Scope — EAE, SOM & FM, and Industrial & Transport Mgmt',
+        summary: 'Prepare strictly according to the official SBTET C-26 Learning Outcome (LO) boundaries prescribed for Unit Tests.',
+        checklist: [
+          '26AE105T (EAE): UT-I (LO 1.1–3.8) · UT-II (LO 3.9–5.5) · UT-III (LO 5.6–7.12).',
+          '26AE403T (SOM & FM): UT-I (Units 1–3: Stress/Strain, MI, SFD/BMD) · UT-II (Units 4–7: Fluids & Hydraulics).',
+          '26AE501T (ITM / MTO): UT-I (LO 1.1–4.5) · UT-II (LO 4.6–6.12).',
+        ],
+      },
+      {
+        id: 'n4',
+        status: 'LAB',
+        badgeClass: 'badge-mint-rose',
+        semester: 'I Year · 26AE110L',
+        schedule: 'Continuous Lab Evaluation',
+        venue: 'Computer & Digital Skills Lab',
+        title: 'Computer & Digital Skills — Excel Lab Report Template & AI/Quantum Modules',
+        summary: 'I Year students should complete MS Word/Excel/PowerPoint exercises and document hands-on observations for Unit 6 AI, ML & Qubit tools.',
+        checklist: [
+          'Prepare one Automobile lab data sheet in MS Excel using formulas and charts (Task 22).',
+          'Build a 6-slide Master Slide presentation on an automobile subsystem in PowerPoint.',
+          'Document prompt outputs, Teachable Machine classification & Quirk/Qubit gate simulations.',
+        ],
+      },
+      {
+        id: 'n5',
+        status: 'PROJECT',
+        badgeClass: 'badge-apricot-mint',
+        semester: 'Sem V & VI · 26AE509P / 26AE601I',
+        schedule: 'Department Milestone',
+        venue: 'Automobile Fabrication Bay & Dept. Office',
+        title: 'Project Work (26AE509P) Review & VI Sem Industrial Training Guidelines',
+        summary: 'Sem V project batches must bring signed logbooks and CAD/fabrication progress; outgoing VI Sem trainees must adhere to the 90% attendance & 14-section report rubric.',
+        checklist: [
+          'Sem V Project Work: Prepare 10-minute presentation covering design math, CAD model, and fabrication status.',
+          'Sem VI Industrial Training: Maintain weekly mentor-signed logbook for 12-week and 20-week assessments.',
+          'Submit draft training report covering all 14 SBTET C-26 mandatory chapters prior to final viva.',
+        ],
+      },
+    ];
+
+    /* ---------------------------------------------------------------------
+       3. EDITABLE DATA: STUDENT FABRICATION & CAD PROJECTS (TIMELESS)
+       --------------------------------------------------------------------- */
+    const PROJECTS = [
+      {
+        id: 'proj-ev-kart',
+        tag: 'EV FABRICATION',
+        badgeClass: 'badge-mint-rose',
+        category: '26AE509P Capstone',
+        title: '48V Regenerative Electric Go-Kart Chassis',
+        team: 'Diploma Automobile Project Batch · Guided by Dept. Faculty',
+        summary: 'Tubular AISI 1018 space-frame chassis with 1.5 kW BLDC motor, 48V 30Ah LFP pack, Ackermann steering geometry, and regenerative braking demonstration.',
+        specs: [
+          'Powertrain: 48V 1500W BLDC drive with PWM throttle and regenerative braking controller.',
+          'CAD & Structural Check: 3D chassis frame modeled in CAD Lab with stress & deflection check.',
+          'Testing: Verified braking distance, turning circle radius, and battery SoC discharge curve.',
+        ],
+        outcome: 'Showcased at Inter-Polytechnic Technical Exhibition as a working EV demonstrator.',
+      },
+      {
+        id: 'proj-obd-rig',
+        tag: 'DIAGNOSTICS RIG',
+        badgeClass: 'badge-coral-lav',
+        category: 'Diagnostics Lab Trainer',
+        title: 'Sensor Simulation & OBD-II Fault Injection Test Bench',
+        team: 'Automobile Diagnostics Student Team',
+        summary: 'Modular benchtop trainer simulating TPS, ECT, and MAP sensor signals with switchable fault states so students can practice live OBD-II DTC scanning safely.',
+        specs: [
+          'Simulated Inputs: Variable resistance/voltage emulation for ECT, TPS, and intake sensors.',
+          'Interface: Standard 16-pin OBD-II DLC port compatible with workshop scan tools.',
+          'Hydraulics Add-on: Paired with pressure gauge demonstration for braking & fluid power labs.',
+        ],
+        outcome: 'Used actively as a hands-on teaching aid in Vehicle Diagnosis & Controls Lab (26AE408L).',
+      },
+      {
+        id: 'proj-cad-assembly',
+        tag: 'CAD & PROTOTYPING',
+        badgeClass: 'badge-lav-mint',
+        category: 'CAD Lab-II Benchmark',
+        title: 'Parametric Piston–Connecting Rod–Crankshaft CAD Assembly',
+        team: 'Sem V CAD Lab-II Student Showcase',
+        summary: 'Complete parametric 3D engine reciprocating assembly with kinematic motion constraints, clash-free clearances, exploded BOM, and ASME/ISO production drawings.',
+        specs: [
+          'Part & Assembly Design: Piston crown/ring grooves, gudgeon pin, I-section connecting rod & crank throw.',
+          'Verification: Dynamic interference check across 360° crank rotation (TDC to BDC).',
+          'Drafting: Full sectional assembly sheet with fits, tolerances, and GD&T callouts.',
+        ],
+        outcome: 'Adopted as reference model for 26AE508L CAD Lab-II Assembly & Drafting batches.',
+      },
+    ];
+
+    /* ---------------------------------------------------------------------
+       STATE MANAGEMENT
+       --------------------------------------------------------------------- */
+    const SECTION_ORDER = ['overview', 'subjects', 'notices', 'calculator', 'profile'];
+    let currentSection = 'overview';
+    let isTransitioning = false;
+    let activeSemester = 'All';
+    let facultyScope = 'mine'; // Default to G. Boaz's 7 directly taught courses
+    let activeNoticeFilter = 'ALL';
+    let pinnedNotices = new Set(['n1']);
+    let activeCalcMode = 'ic';
+    let lastTriggerEl = null;
+    let toastTimer = null;
+
+    /* ---------------------------------------------------------------------
+       POWERPOINT 3D SPATIAL PUSH SECTION NAVIGATION (ZERO FADE / ZERO BOUNCE)
+       --------------------------------------------------------------------- */
+    function navigateToSection(targetId, options = {}) {
+      if (options.scope) {
+        setFacultyScope(options.scope, true);
+      }
+      if (options.filter) {
+        setSemesterFilter(options.filter);
+      }
+
+      if (targetId === currentSection || isTransitioning) {
+        updateNavSlider();
+        return;
+      }
+
+      const oldIndex = SECTION_ORDER.indexOf(currentSection);
+      const newIndex = SECTION_ORDER.indexOf(targetId);
+      const goingForward = newIndex > oldIndex;
+
+      const outgoing = document.getElementById(`slide-${currentSection}`);
+      const incoming = document.getElementById(`slide-${targetId}`);
+      if (!outgoing || !incoming) return;
+
+      isTransitioning = true;
+
+      outgoing.classList.remove('push-in-right', 'push-in-left', 'push-out-left', 'push-out-right');
+      incoming.classList.remove('push-in-right', 'push-in-left', 'push-out-left', 'push-out-right');
+
+      outgoing.classList.remove('is-active');
+      outgoing.classList.add('is-animating-out', goingForward ? 'push-out-left' : 'push-out-right');
+
+      incoming.classList.add('is-active', goingForward ? 'push-in-right' : 'push-in-left');
+
+      currentSection = targetId;
+      updateNavButtons();
+      updateNavSlider();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      requestAnimationFrame(() => {
+        if (targetId === 'subjects') updateFilterSlider();
+        if (targetId === 'calculator') updateCalcSlider();
+      });
+
+      setTimeout(() => {
+        outgoing.classList.remove('is-animating-out', 'push-out-left', 'push-out-right');
+        incoming.classList.remove('push-in-right', 'push-in-left');
+        isTransitioning = false;
+      }, 650);
+    }
+
+    function updateNavButtons() {
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const active = btn.dataset.section === currentSection;
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-orange-100/80', !active);
+        btn.setAttribute('aria-current', active ? 'page' : 'false');
+      });
+    }
+
+    function moveSliderToElement(containerId, sliderId, activeEl) {
+      const container = document.getElementById(containerId);
+      const slider = document.getElementById(sliderId);
+      if (!container || !slider || !activeEl) return;
+      const left = activeEl.offsetLeft;
+      const width = activeEl.offsetWidth;
+      slider.style.width = `${width}px`;
+      slider.style.transform = `translate3d(${left}px, 0, 0)`;
+    }
+
+    function updateNavSlider() {
+      const activeBtn = document.querySelector(`.nav-tab[data-section="${currentSection}"]`);
+      moveSliderToElement('mainNav', 'navSlider', activeBtn);
+    }
+
+    function updateFilterSlider() {
+      const activeBtn = document.querySelector(`.sem-tab[data-sem="${activeSemester}"]`);
+      moveSliderToElement('semesterFilterBar', 'filterSlider', activeBtn);
+    }
+
+    function updateCalcSlider() {
+      const activeBtn = document.querySelector(`.calc-tab[data-calc="${activeCalcMode}"]`);
+      moveSliderToElement('calcModeBar', 'calcSlider', activeBtn);
+    }
+
+    /* ---------------------------------------------------------------------
+       DYNAMIC PORTAL SNAPSHOT COUNTERS
+       --------------------------------------------------------------------- */
+    function updateDynamicStats() {
+      const myCount = SUBJECTS.filter((s) => s.taughtByMe).length;
+      const totalCourses = SUBJECTS.length;
+      const totalUnits = SUBJECTS.reduce((acc, s) => acc + s.units.length, 0);
+
+      const pad = (n) => String(n).padStart(2, '0');
+      const elMy = document.getElementById('statMyCourses');
+      const elTotal = document.getElementById('statTotalCourses');
+      const elUnits = document.getElementById('statTotalUnits');
+      const elNoticeBadge = document.getElementById('navNoticeBadge');
+      const elMineBtn = document.getElementById('scopeBtnMine');
+      const elYear = document.getElementById('dynamicYear');
+
+      if (elMy) elMy.textContent = pad(myCount);
+      if (elTotal) elTotal.textContent = pad(totalCourses);
+      if (elUnits) elUnits.textContent = pad(totalUnits);
+      if (elNoticeBadge) elNoticeBadge.textContent = String(NOTICES.length);
+      if (elMineBtn) elMineBtn.textContent = `Taught by G. Boaz (${myCount})`;
+      if (elYear) elYear.textContent = String(new Date().getFullYear());
+    }
+
+    /* ---------------------------------------------------------------------
+       SUBJECTS & SEMESTER HUB RENDERER
+       --------------------------------------------------------------------- */
+    function setFacultyScope(scope, silent = false) {
+      facultyScope = scope;
+      const btnMine = document.getElementById('scopeBtnMine');
+      const btnAll = document.getElementById('scopeBtnAll');
+      if (btnMine && btnAll) {
+        const isMine = scope === 'mine';
+        btnMine.className = isMine
+          ? 'btn-pastel-mint-rose px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer'
+          : 'smoked-glass-sub px-3.5 py-1.5 rounded-full text-xs font-semibold text-orange-100 cursor-pointer';
+        btnAll.className = !isMine
+          ? 'btn-pastel-lav-peach px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer'
+          : 'smoked-glass-sub px-3.5 py-1.5 rounded-full text-xs font-semibold text-orange-100 cursor-pointer';
+      }
+      if (!silent) renderSubjects();
+    }
+
+    function setSemesterFilter(sem) {
+      activeSemester = sem;
+      document.querySelectorAll('.sem-tab').forEach((btn) => {
+        const isSel = btn.dataset.sem === sem;
+        btn.classList.toggle('text-white', isSel);
+        btn.classList.toggle('font-bold', isSel);
+        btn.classList.toggle('text-orange-100/80', !isSel);
+      });
+      updateFilterSlider();
+      renderSubjects();
+    }
+
+    function renderSubjects() {
+      const grid = document.getElementById('subjectsGrid');
+      const query = (document.getElementById('subjectSearch')?.value || '').trim().toLowerCase();
+      if (!grid) return;
+
+      // Filter by scope, semester, and search, then sort G. Boaz's courses first
+      const filtered = SUBJECTS.filter((sub) => {
+        if (facultyScope === 'mine' && !sub.taughtByMe) return false;
+        const semMatch = activeSemester === 'All' || sub.semester === activeSemester;
+        if (!semMatch) return false;
+        if (!query) return true;
+        const haystack = [
+          sub.title,
+          sub.code,
+          sub.semester,
+          sub.type,
+          sub.summary,
+          ...sub.syllabus,
+          ...sub.units.map((u) => u.title),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(query);
+      }).sort((a, b) => Number(b.taughtByMe) - Number(a.taughtByMe));
+
+      const countLabel = document.getElementById('subjectCountLabel');
+      if (countLabel) {
+        countLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'course' : 'courses'}`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full smoked-glass rounded-[28px] p-10 text-center curtain-row">
+            <p class="text-base font-bold text-white">No courses matched in this view</p>
+            <p class="text-xs text-orange-100/75 mt-1.5">
+              ${facultyScope === 'mine' ? 'G. Boaz does not handle a theory/lab course in this specific semester. Switch to "Full C-26 Curriculum" to view departmental subjects.' : 'Try selecting "All" semesters or clearing your search keyword.'}
+            </p>
+            ${
+              facultyScope === 'mine'
+                ? '<button type="button" onclick="setFacultyScope(\'all\')" class="mt-4 btn-pastel-lav-peach px-4 py-2 rounded-full text-xs font-bold cursor-pointer">Show Full C-26 Curriculum</button>'
+                : ''
+            }
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (sub, idx) => `
+          <article
+            onclick="openSubjectMorph('${sub.id}', this)"
+            onkeydown="if(event.key==='Enter') openSubjectMorph('${sub.id}', this)"
+            role="button"
+            tabindex="0"
+            style="animation-delay: ${idx * 45}ms"
+            class="smoked-glass ${sub.taughtByMe ? 'taught-highlight' : ''} smoked-card-interactive curtain-row rounded-[26px] p-6 flex flex-col justify-between cursor-pointer text-left"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                <span class="${sub.badgeClass} text-[11px] font-extrabold px-2.5 py-1 rounded-full">${sub.semester} · ${sub.code}</span>
+                ${
+                  sub.taughtByMe
+                    ? '<span class="badge-mint-rose text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">TAUGHT BY G. BOAZ</span>'
+                    : '<span class="smoked-glass-sub text-[10px] font-semibold px-2.5 py-0.5 rounded-full text-orange-100/80">C-26 Curriculum Ref</span>'
+                }
+              </div>
+
+              <h3 class="text-lg font-extrabold text-white leading-snug">${sub.title}</h3>
+              <p class="text-xs text-emerald-200/90 font-semibold mt-1">${sub.credits}</p>
+              <p class="text-xs sm:text-sm text-orange-50/80 mt-3 leading-relaxed">${sub.summary}</p>
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-white/15 flex items-center justify-between text-xs font-semibold">
+              <span class="text-orange-100/80">${sub.units.length} Modules · ${sub.type}</span>
+              <span class="text-pastel-grad font-bold">Open Hub &rarr;</span>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function openLabManualSpotlight() {
+      navigateToSection('subjects', { filter: 'All', scope: 'mine' });
+      setTimeout(() => {
+        openSubjectMorph('26AE408L', null);
+        showToast('Opened Vehicle Diagnosis & IC Engine Testing Lab (26AE408L)');
+      }, 420);
+    }
+
+    /* ---------------------------------------------------------------------
+       POWERPOINT FLIP MORPH EXPANSION MODAL (TRUE GEOMETRY MORPH)
+       --------------------------------------------------------------------- */
+    function openMorphWithFlip(htmlContent, triggerEl) {
+      const backdrop = document.getElementById('morphBackdrop');
+      const dialog = document.getElementById('morphDialog');
+      const content = document.getElementById('morphContent');
+      if (!backdrop || !dialog || !content) return;
+
+      lastTriggerEl = triggerEl || null;
+      content.innerHTML = htmlContent;
+
+      backdrop.classList.add('is-open');
+      document.body.classList.add('modal-open');
+
+      dialog.style.transition = 'none';
+      dialog.style.transform = 'none';
+
+      const finalRect = dialog.getBoundingClientRect();
+
+      if (triggerEl && typeof triggerEl.getBoundingClientRect === 'function') {
+        const startRect = triggerEl.getBoundingClientRect();
+        const dx = startRect.left - finalRect.left;
+        const dy = startRect.top - finalRect.top;
+        const sx = Math.max(0.25, startRect.width / finalRect.width);
+        const sy = Math.max(0.2, startRect.height / finalRect.height);
+
+        dialog.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+      } else {
+        dialog.style.transform = 'translate3d(0, 48px, -120px) scale(0.88)';
+      }
+
+      void dialog.offsetWidth;
+
+      requestAnimationFrame(() => {
+        backdrop.classList.add('is-visible');
+        dialog.style.transition = `transform var(--ppt-morph-dur) var(--ppt-ease)`;
+        dialog.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+      });
+    }
+
+    function closeMorphModal() {
+      const backdrop = document.getElementById('morphBackdrop');
+      const dialog = document.getElementById('morphDialog');
+      if (!backdrop || !dialog || !backdrop.classList.contains('is-open')) return;
+
+      const currentRect = dialog.getBoundingClientRect();
+      backdrop.classList.remove('is-visible');
+      document.body.classList.remove('modal-open');
+
+      if (lastTriggerEl && document.body.contains(lastTriggerEl)) {
+        const targetRect = lastTriggerEl.getBoundingClientRect();
+        const dx = targetRect.left - currentRect.left;
+        const dy = targetRect.top - currentRect.top;
+        const sx = Math.max(0.25, targetRect.width / currentRect.width);
+        const sy = Math.max(0.2, targetRect.height / currentRect.height);
+        dialog.style.transition = `transform 480ms var(--ppt-ease)`;
+        dialog.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+      } else {
+        dialog.style.transition = `transform 480ms var(--ppt-ease)`;
+        dialog.style.transform = 'translate3d(0, 36px, -100px) scale(0.9)';
+      }
+
+      setTimeout(() => {
+        backdrop.classList.remove('is-open');
+        dialog.style.transform = 'none';
+        lastTriggerEl = null;
+      }, 490);
+    }
+
+    function openSubjectMorph(subjectId, triggerEl) {
+      const sub = SUBJECTS.find((s) => s.id === subjectId);
+      if (!sub) return;
+
+      const html = `
+        <div class="flex items-start justify-between gap-4 pb-5 border-b border-white/15">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="${sub.badgeClass} text-[11px] font-extrabold px-3 py-1 rounded-full">${sub.semester} · ${sub.code}</span>
+              ${
+                sub.taughtByMe
+                  ? '<span class="badge-mint-rose text-[11px] font-extrabold px-3 py-1 rounded-full">TAUGHT BY G. BOAZ</span>'
+                  : '<span class="smoked-glass-sub text-[11px] font-semibold px-3 py-1 rounded-full text-orange-100">C-26 Department Reference</span>'
+              }
+              <span class="text-xs font-semibold text-emerald-200">${sub.credits}</span>
+            </div>
+            <h2 id="morphModalTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${sub.title}</h2>
+            <p class="text-xs sm:text-sm text-orange-100/80 mt-1.5">${sub.summary}</p>
+          </div>
+          <button
+            type="button"
+            onclick="closeMorphModal()"
+            aria-label="Close resource modal"
+            class="smoked-glass-sub w-10 h-10 rounded-full flex items-center justify-center text-white hover:scale-105 transition-transform shrink-0 cursor-pointer"
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- Lecturer Guidance -->
+        <div class="mt-4 smoked-glass-sub rounded-2xl p-4 flex items-start gap-3 curtain-row">
+          <span class="badge-mint-rose px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0">${sub.taughtByMe ? 'Faculty Note' : 'Curriculum Note'}</span>
+          <p class="text-xs sm:text-sm text-orange-50/90 leading-relaxed">${sub.lecturerNote}</p>
+        </div>
+
+        <!-- Unit-Wise Modules / Lab Experiments -->
+        <div class="mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-orange-100/85">C-26 Units &amp; Study Handouts</h3>
+            <button
+              type="button"
+              onclick="downloadStudyHandout('${sub.id}', 'lab')"
+              class="btn-pastel-mint-rose px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+            >
+              Download Course Guide
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            ${sub.units
+              .map(
+                (u, i) => `
+                <div style="animation-delay: ${i * 50}ms" class="curtain-row smoked-glass-sub rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="text-sm font-bold text-white">${u.num}: ${u.title}</div>
+                    <div class="text-xs text-orange-100/70 font-mono mt-0.5">${u.pages} · ${u.size} · SBTET C-26</div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="downloadStudyHandout('${sub.id}', ${i})"
+                    class="btn-pastel-lav-peach px-4 py-2 rounded-full text-xs font-bold shrink-0 cursor-pointer"
+                  >
+                    ${u.url ? 'Open PDF' : 'Download Outline'}
+                  </button>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <!-- Syllabus Topics & Formula Sheet -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="smoked-glass-sub rounded-2xl p-4 curtain-row" style="animation-delay: 140ms">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-200 mb-3">Key Syllabus Highlights</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-orange-50/85">
+              ${sub.syllabus
+                .map(
+                  (item) => `
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full badge-coral-lav mt-1.5 shrink-0"></span>
+                    <span>${item}</span>
+                  </li>
+                `
+                )
+                .join('')}
+            </ul>
+          </div>
+
+          <div class="smoked-glass-sub rounded-2xl p-4 curtain-row" style="animation-delay: 200ms">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-purple-200 mb-3">Essential Formulas &amp; Checks</h4>
+            <div class="space-y-2.5">
+              ${sub.formulas
+                .map(
+                  (f) => `
+                  <div class="rounded-xl px-3 py-2 bg-black/25 border border-white/10">
+                    <div class="text-[11px] font-semibold text-orange-100/75">${f.label}</div>
+                    <div class="text-xs sm:text-sm font-mono font-semibold text-white mt-0.5">${f.eq}</div>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      openMorphWithFlip(html, triggerEl);
+    }
+
+    function downloadStudyHandout(subjectId, unitOrLab) {
+      const sub = SUBJECTS.find((s) => s.id === subjectId);
+      if (!sub) return;
+
+      // Opens Google Drive / hosted PDF directly if `url` is provided on a unit
+      if (unitOrLab !== 'lab' && sub.units[unitOrLab] && sub.units[unitOrLab].url) {
+        window.open(sub.units[unitOrLab].url, '_blank', 'noopener');
+        showToast(`Opening PDF for ${sub.units[unitOrLab].num}...`);
+        return;
+      }
+
+      let heading = '';
+      let filename = '';
+      if (unitOrLab === 'lab') {
+        heading = `COURSE & LAB GUIDE: ${sub.labManual}`;
+        filename = `${sub.code}_C26_Guide_GBoaz.txt`;
+      } else {
+        const u = sub.units[unitOrLab];
+        heading = `${u.num}: ${u.title}`;
+        filename = `${sub.code}_${u.num.replace(/\s+/g, '_')}_C26_GBoaz.txt`;
+      }
+
+      const content = [
+        '====================================================================',
+        'GOVERNMENT POLYTECHNIC, VIJAYAWADA — DEPT. OF AUTOMOBILE ENGINEERING',
+        'AP SBTET C-26 DIPLOMA CURRICULUM RESOURCE',
+        'Faculty: G. Boaz, B.Tech (Mechanical Engineering, JNTUK Vizianagaram)',
+        'Designation: Lecturer in Automobile Engineering',
+        '====================================================================',
+        '',
+        `Course   : ${sub.title} (${sub.code} · ${sub.semester})`,
+        `Credits  : ${sub.credits}`,
+        `Resource : ${heading}`,
+        '',
+        'FACULTY / CURRICULUM GUIDANCE:',
+        sub.lecturerNote,
+        '',
+        'SYLLABUS HIGHLIGHTS:',
+        ...sub.syllabus.map((s, idx) => `  ${idx + 1}. ${s}`),
+        '',
+        'ESSENTIAL FORMULAS & CHECKS:',
+        ...sub.formulas.map((f) => `  • ${f.label}: ${f.eq}`),
+      ].join('\n');
+
+      try {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Downloaded ${filename}`);
+      } catch (err) {
+        showToast('Download ready — check browser permissions.');
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       NOTICE BOARD RENDERING & GEOMETRIC CURTAIN EXPANSION
+       --------------------------------------------------------------------- */
+    function setNoticeFilter(filter) {
+      activeNoticeFilter = filter;
+      document.querySelectorAll('.notice-filter-btn').forEach((btn) => {
+        const isSel = btn.dataset.nfilter === filter;
+        btn.classList.toggle('btn-pastel-lav-peach', isSel);
+        btn.classList.toggle('smoked-glass-sub', !isSel);
+        btn.classList.toggle('text-orange-50', !isSel);
+      });
+      renderNotices();
+    }
+
+    function togglePinNotice(id, event) {
+      event.stopPropagation();
+      if (pinnedNotices.has(id)) {
+        pinnedNotices.delete(id);
+        showToast('Removed notice pin.');
+      } else {
+        pinnedNotices.add(id);
+        showToast('Pinned notice to top of your board.');
+      }
+      renderNotices();
+    }
+
+    function toggleNoticeCurtain(id) {
+      const body = document.getElementById(`notice-curtain-${id}`);
+      const arrow = document.getElementById(`notice-arrow-${id}`);
+      if (!body) return;
+      const expanded = body.classList.toggle('is-expanded');
+      if (arrow) {
+        arrow.style.transform = expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    }
+
+    function renderNotices() {
+      const list = document.getElementById('noticesList');
+      if (!list) return;
+
+      const filtered = NOTICES.filter((n) => activeNoticeFilter === 'ALL' || n.status === activeNoticeFilter).sort((a, b) => {
+        const aPin = pinnedNotices.has(a.id) ? 1 : 0;
+        const bPin = pinnedNotices.has(b.id) ? 1 : 0;
+        return bPin - aPin;
+      });
+
+      list.innerHTML = filtered
+        .map((n, idx) => {
+          const isPinned = pinnedNotices.has(n.id);
+          return `
+            <article
+              style="animation-delay: ${idx * 60}ms"
+              class="smoked-glass curtain-row rounded-[26px] p-5 sm:p-6 transition-transform duration-500"
+            >
+              <div
+                onclick="toggleNoticeCurtain('${n.id}')"
+                onkeydown="if(event.key==='Enter') toggleNoticeCurtain('${n.id}')"
+                role="button"
+                tabindex="0"
+                class="cursor-pointer"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="${n.badgeClass} text-[11px] font-extrabold px-2.5 py-1 rounded-full">${n.status}</span>
+                    <span class="smoked-glass-sub text-[11px] font-semibold px-2.5 py-1 rounded-full text-orange-100">${n.semester}</span>
+                    ${isPinned ? '<span class="badge-apricot-mint text-[10px] font-extrabold px-2 py-0.5 rounded-full">PINNED</span>' : ''}
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-xs text-emerald-200">${n.schedule}</span>
+                    <button
+                      type="button"
+                      onclick="togglePinNotice('${n.id}', event)"
+                      class="smoked-glass-sub px-2.5 py-1 rounded-full text-[11px] font-semibold text-orange-100 hover:text-white cursor-pointer"
+                    >
+                      ${isPinned ? 'Unpin' : 'Pin'}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white">${n.title}</h3>
+                    <p class="text-xs sm:text-sm text-orange-50/80 mt-1.5 leading-relaxed">${n.summary}</p>
+                    <p class="text-xs font-mono text-orange-100/70 mt-2">Location: ${n.venue}</p>
+                  </div>
+                  <span id="notice-arrow-${n.id}" class="smoked-glass-sub w-8 h-8 rounded-full flex items-center justify-center text-xs text-white shrink-0 transition-transform duration-500">
+                    &#9662;
+                  </span>
+                </div>
+              </div>
+
+              <!-- Geometric Curtain Unmasking Checklist -->
+              <div id="notice-curtain-${n.id}" class="notice-curtain-body ${idx === 0 ? 'is-expanded' : ''}">
+                <div class="notice-curtain-inner">
+                  <div class="mt-4 pt-4 border-t border-white/15">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-200 mb-2.5">Student Instruction Checklist</div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-orange-50/85">
+                      ${n.checklist
+                        .map(
+                          (item) => `
+                          <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full badge-mint-rose mt-1.5 shrink-0"></span>
+                            <span>${item}</span>
+                          </li>
+                        `
+                        )
+                        .join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /* ---------------------------------------------------------------------
+       STUDENT PROJECTS RENDERER & MORPH DETAIL VIEW
+       --------------------------------------------------------------------- */
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = PROJECTS.map(
+        (p, idx) => `
+        <article
+          onclick="openProjectMorph('${p.id}', this)"
+          onkeydown="if(event.key==='Enter') openProjectMorph('${p.id}', this)"
+          role="button"
+          tabindex="0"
+          style="animation-delay: ${idx * 70}ms"
+          class="smoked-glass smoked-card-interactive curtain-row rounded-[26px] p-6 flex flex-col justify-between cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="${p.badgeClass} text-[11px] font-extrabold px-2.5 py-1 rounded-full">${p.tag}</span>
+              <span class="font-mono text-[11px] text-orange-100/75">${p.category}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white leading-snug">${p.title}</h3>
+            <p class="text-xs sm:text-sm text-orange-50/80 mt-2.5 leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-white/15 flex items-center justify-between text-xs font-semibold">
+            <span class="text-emerald-200 truncate pr-2">${p.team}</span>
+            <span class="text-pastel-grad shrink-0">Inspect &rarr;</span>
+          </div>
+        </article>
+      `
+      ).join('');
+    }
+
+    function openProjectMorph(projId, triggerEl) {
+      const p = PROJECTS.find((item) => item.id === projId);
+      if (!p) return;
+
+      const html = `
+        <div class="flex items-start justify-between gap-4 pb-5 border-b border-white/15">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="${p.badgeClass} text-[11px] font-extrabold px-3 py-1 rounded-full">${p.tag}</span>
+              <span class="font-mono text-xs text-orange-100/75">${p.category}</span>
+            </div>
+            <h2 id="morphModalTitle" class="text-2xl font-extrabold text-white">${p.title}</h2>
+            <p class="text-xs sm:text-sm text-emerald-200 font-semibold mt-1">${p.team}</p>
+          </div>
+          <button type="button" onclick="closeMorphModal()" aria-label="Close project details" class="smoked-glass-sub w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer">&times;</button>
+        </div>
+
+        <p class="mt-4 text-sm text-orange-50/90 leading-relaxed">${p.summary}</p>
+
+        <div class="mt-5 smoked-glass-sub rounded-2xl p-4 curtain-row">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-purple-200 mb-3">Technical Specifications</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-orange-50/85">
+            ${p.specs
+              .map(
+                (s) => `
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full badge-mint-rose mt-1.5 shrink-0"></span>
+                  <span>${s}</span>
+                </li>
+              `
+              )
+              .join('')}
+          </ul>
+        </div>
+
+        <div class="mt-4 smoked-glass-sub rounded-2xl p-4 flex items-start gap-3 curtain-row" style="animation-delay: 100ms">
+          <span class="badge-apricot-mint text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0">Outcome</span>
+          <p class="text-xs sm:text-sm font-semibold text-white">${p.outcome}</p>
+        </div>
+      `;
+
+      openMorphWithFlip(html, triggerEl);
+    }
+
+    /* ---------------------------------------------------------------------
+       INTERACTIVE CALCULATORS (IC ENGINE + SOM STRESS/STRAIN + FORCE SOLVER)
+       --------------------------------------------------------------------- */
+    function switchCalcMode(mode) {
+      activeCalcMode = mode;
+      document.querySelectorAll('.calc-tab').forEach((btn) => {
+        const active = btn.dataset.calc === mode;
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-orange-100/80', !active);
+      });
+      updateCalcSlider();
+
+      ['ic', 'som', 'force'].forEach((panelKey) => {
+        const panel = document.getElementById(`calc-panel-${panelKey}`);
+        if (!panel) return;
+        if (panelKey === mode) {
+          panel.classList.remove('hidden');
+          panel.classList.add('grid', 'curtain-row');
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('grid', 'curtain-row');
+        }
+      });
+    }
+
+    /* --- Calculator A: IC Engine --- */
+    function updateICCalc() {
+      const D = parseFloat(document.getElementById('icBore').value) || 82;
+      const L = parseFloat(document.getElementById('icStroke').value) || 90;
+      const Vc = parseFloat(document.getElementById('icVc').value) || 52;
+      const n = Math.max(1, parseInt(document.getElementById('icCyl').value, 10) || 1);
+      const N = Math.max(100, parseFloat(document.getElementById('icRpm').value) || 3000);
+
+      document.getElementById('icBoreVal').textContent = D;
+      document.getElementById('icStrokeVal').textContent = L;
+      document.getElementById('icVcVal').textContent = Vc;
+
+      const Vs = (Math.PI / 4) * D * D * L / 1000;
+      const totalDisp = Vs * n;
+      const cr = (Vs + Vc) / Vc;
+      const meanPistonSpeed = (2 * L * N) / (60 * 1000);
+      const ldRatio = L / D;
+      const ottoEff = (1 - 1 / Math.pow(cr, 0.4)) * 100;
+
+      document.getElementById('outVs').textContent = `${Vs.toFixed(2)} cc`;
+      document.getElementById('outCr').textContent = `${cr.toFixed(2)} : 1`;
+      document.getElementById('outTotalDisp').textContent = `${totalDisp.toFixed(1)} cc`;
+      document.getElementById('outPistonSpeed').textContent = `${meanPistonSpeed.toFixed(2)} m/s`;
+
+      const fuelType = cr >= 14 ? 'CI Diesel Range' : 'SI Petrol Range';
+      const squareType = Math.abs(ldRatio - 1) < 0.04 ? 'Square' : ldRatio > 1 ? 'Under-Square' : 'Over-Square';
+      document.getElementById('outEngineType').textContent = `${fuelType} · ${squareType}`;
+      document.getElementById('icFormulaNote').textContent = `L/D = ${ldRatio.toFixed(2)} · Ideal Otto Eff (γ=1.4): ${ottoEff.toFixed(1)}%`;
+
+      renderICDiagram(D, L, cr);
+    }
+
+    function renderICDiagram(D, L, cr) {
+      const svg = document.getElementById('icDiagramSvg');
+      if (!svg) return;
+
+      const cylWidth = Math.max(46, Math.min(96, 40 + (D - 40) * 0.5));
+      const cylX = 90 - cylWidth / 2;
+      const topY = 22;
+      const clearanceH = Math.max(12, Math.min(34, 150 / Math.max(4, cr)));
+      const strokeH = Math.max(46, Math.min(102, 42 + (L - 40) * 0.46));
+      const tdcY = topY + clearanceH;
+      const bdcY = tdcY + strokeH;
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="clrGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFB5A7" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#BDB2FF" stop-opacity="0.72" />
+          </linearGradient>
+          <linearGradient id="swpGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#A8E6CF" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#FCD5CE" stop-opacity="0.22" />
+          </linearGradient>
+          <linearGradient id="pistonGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FCD5CE" />
+            <stop offset="50%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#BDB2FF" />
+          </linearGradient>
+        </defs>
+        <rect x="${cylX}" y="${topY}" width="${cylWidth}" height="${clearanceH}" rx="4" fill="url(#clrGrad)" />
+        <rect x="${cylX}" y="${tdcY}" width="${cylWidth}" height="${strokeH}" fill="url(#swpGrad)" />
+        <path d="M ${cylX} ${bdcY + 26} L ${cylX} ${topY} L ${cylX + cylWidth} ${topY} L ${cylX + cylWidth} ${bdcY + 26}" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linejoin="round" />
+        <line x1="${cylX - 10}" y1="${tdcY}" x2="${cylX + cylWidth + 10}" y2="${tdcY}" stroke="#A8E6CF" stroke-dasharray="3 3" stroke-width="1.2" />
+        <line x1="${cylX - 10}" y1="${bdcY}" x2="${cylX + cylWidth + 10}" y2="${bdcY}" stroke="#FFB5A7" stroke-dasharray="3 3" stroke-width="1.2" />
+        <rect x="${cylX + 3}" y="${bdcY}" width="${cylWidth - 6}" height="22" rx="4" fill="url(#pistonGrad)" />
+        <line x1="90" y1="${bdcY + 22}" x2="90" y2="${Math.min(200, bdcY + 42)}" stroke="#FFFBF7" stroke-width="4" stroke-linecap="round" />
+        <text x="90" y="${topY - 7}" text-anchor="middle" fill="#FCD5CE" font-size="9.5" font-family="JetBrains Mono">Bore D = ${D} mm</text>
+        <text x="${cylX + cylWidth + 13}" y="${tdcY + 3}" fill="#A8E6CF" font-size="8.5" font-family="JetBrains Mono">TDC</text>
+        <text x="${cylX + cylWidth + 13}" y="${bdcY + 3}" fill="#FFB5A7" font-size="8.5" font-family="JetBrains Mono">BDC</text>
+        <text x="90" y="${tdcY + strokeH / 2 + 3}" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="JetBrains Mono">Vs</text>
+        <text x="90" y="${topY + clearanceH / 2 + 3}" text-anchor="middle" fill="#141622" font-size="8.5" font-weight="700" font-family="JetBrains Mono">Vc</text>
+      `;
+    }
+
+    function resetICCalc() {
+      document.getElementById('icBore').value = 82;
+      document.getElementById('icStroke').value = 90;
+      document.getElementById('icVc').value = 52;
+      document.getElementById('icCyl').value = 4;
+      document.getElementById('icRpm').value = 3000;
+      updateICCalc();
+      showToast('IC Engine calculator reset.');
+    }
+
+    function copyICSolution() {
+      const D = document.getElementById('icBore').value;
+      const L = document.getElementById('icStroke').value;
+      const Vc = document.getElementById('icVc').value;
+      const n = document.getElementById('icCyl').value;
+      const text = [
+        'IC Engine Geometry Calculation (G. Boaz C-26 Hub)',
+        `Given: Bore D = ${D} mm, Stroke L = ${L} mm, Vc = ${Vc} cc, Cylinders n = ${n}`,
+        `1. Swept Volume (1 cyl) Vs = ${document.getElementById('outVs').textContent}`,
+        `2. Total Displacement = ${document.getElementById('outTotalDisp').textContent}`,
+        `3. Compression Ratio r = ${document.getElementById('outCr').textContent}`,
+        `4. Mean Piston Speed = ${document.getElementById('outPistonSpeed').textContent}`,
+      ].join('\n');
+      copyText(text, 'Copied IC Engine step-by-step calculation!');
+    }
+
+    /* --- Calculator B: Strength of Materials (26AE403T) --- */
+    function updateSOMCalc() {
+      const PkN = parseFloat(document.getElementById('somLoad').value) || 45;
+      const d = parseFloat(document.getElementById('somDia').value) || 20;
+      const L = parseFloat(document.getElementById('somLen').value) || 1000;
+      const EGPa = Math.max(1, parseFloat(document.getElementById('somE').value) || 200);
+      const nu = Math.min(0.49, Math.max(0.05, parseFloat(document.getElementById('somNu').value) || 0.3));
+
+      document.getElementById('somLoadVal').textContent = PkN;
+      document.getElementById('somDiaVal').textContent = d;
+      document.getElementById('somLenVal').textContent = L;
+
+      const P = PkN * 1000; // N
+      const area = (Math.PI / 4) * d * d; // mm^2
+      const stress = P / area; // N/mm^2 = MPa
+      const E_MPa = EGPa * 1000;
+      const strain = stress / E_MPa;
+      const deltaL = strain * L; // mm
+      const deltaD = -nu * strain * d; // mm
+      const G = EGPa / (2 * (1 + nu));
+      const K = EGPa / (3 * (1 - 2 * nu));
+
+      document.getElementById('outSomStress').textContent = `${stress.toFixed(2)} MPa`;
+      document.getElementById('outSomDeltaL').textContent = `${deltaL.toFixed(3)} mm`;
+      document.getElementById('outSomG').textContent = `${G.toFixed(2)} GPa`;
+      document.getElementById('outSomK').textContent = `${K.toFixed(2)} GPa`;
+      document.getElementById('outSomStrain').textContent = `Longitudinal Strain e = ${strain.toExponential(3)}`;
+      document.getElementById('somExtraNote').textContent = `Area A = ${area.toFixed(2)} mm² · Lateral Contraction δd = ${deltaD.toFixed(4)} mm`;
+
+      renderSOMDiagram(PkN, d, deltaL);
+    }
+
+    function renderSOMDiagram(PkN, d, deltaL) {
+      const svg = document.getElementById('somDiagramSvg');
+      if (!svg) return;
+
+      const barH = Math.max(20, Math.min(44, 16 + d * 0.35));
+      const baseLen = 210;
+      const extPx = Math.min(54, Math.max(8, deltaL * 26));
+      const startX = 68;
+      const midY = 48;
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#BDB2FF" stop-opacity="0.82" />
+            <stop offset="100%" stop-color="#A8E6CF" stop-opacity="0.82" />
+          </linearGradient>
+          <linearGradient id="extGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFB5A7" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#FCD5CE" stop-opacity="0.72" />
+          </linearGradient>
+          <marker id="somArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <polygon points="0 0, 7 3.5, 0 7" fill="#FFB5A7" />
+          </marker>
+        </defs>
+        <!-- Fixed Support Wall -->
+        <rect x="${startX - 10}" y="${midY - 34}" width="10" height="68" rx="3" fill="rgba(255,255,255,0.28)" />
+        <!-- Original Bar -->
+        <rect x="${startX}" y="${midY - barH / 2}" width="${baseLen}" height="${barH}" rx="4" fill="url(#barGrad)" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" />
+        <!-- Elongated Segment (Exaggerated for clarity) -->
+        <rect x="${startX + baseLen}" y="${midY - (barH - 4) / 2}" width="${extPx}" height="${barH - 4}" rx="3" fill="url(#extGrad)" stroke="#FFB5A7" stroke-dasharray="3 2" stroke-width="1.2" />
+        <!-- Pull Load Vector -->
+        <line x1="${startX + baseLen + extPx + 4}" y1="${midY}" x2="${Math.min(408, startX + baseLen + extPx + 48)}" y2="${midY}" stroke="#FFB5A7" stroke-width="3" marker-end="url(#somArr)" />
+        <text x="${startX + baseLen / 2}" y="${midY + 4}" text-anchor="middle" fill="#141622" font-size="10" font-weight="800" font-family="JetBrains Mono">Original L (Ø${d} mm)</text>
+        <text x="${startX + baseLen + extPx / 2}" y="${midY - barH / 2 - 6}" text-anchor="middle" fill="#FCD5CE" font-size="9" font-family="JetBrains Mono">+δL</text>
+        <text x="${Math.min(392, startX + baseLen + extPx + 32)}" y="${midY - 10}" text-anchor="middle" fill="#FFB5A7" font-size="9.5" font-weight="700" font-family="JetBrains Mono">P=${PkN}kN</text>
+      `;
+    }
+
+    function resetSOMCalc() {
+      document.getElementById('somLoad').value = 45;
+      document.getElementById('somDia').value = 20;
+      document.getElementById('somLen').value = 1000;
+      document.getElementById('somE').value = 200;
+      document.getElementById('somNu').value = 0.3;
+      updateSOMCalc();
+      showToast('SOM Stress & Strain calculator reset.');
+    }
+
+    function copySOMSolution() {
+      const text = [
+        'Strength of Materials (26AE403T) — Axial Bar Solution (G. Boaz Hub)',
+        `Given: Load P = ${document.getElementById('somLoad').value} kN, Dia d = ${document.getElementById('somDia').value} mm, Length L = ${document.getElementById('somLen').value} mm, E = ${document.getElementById('somE').value} GPa, μ = ${document.getElementById('somNu').value}`,
+        `1. Axial Stress σ = ${document.getElementById('outSomStress').textContent}`,
+        `2. Elongation δL = ${document.getElementById('outSomDeltaL').textContent}`,
+        `3. Rigidity Modulus G = ${document.getElementById('outSomG').textContent}`,
+        `4. Bulk Modulus K = ${document.getElementById('outSomK').textContent}`,
+      ].join('\n');
+      copyText(text, 'Copied SOM step-by-step solution!');
+    }
+
+    /* --- Calculator C: Resultant Force & Sine Rule --- */
+    function updateForceCalc() {
+      const F1 = parseFloat(document.getElementById('forceF1').value) || 120;
+      const F2 = parseFloat(document.getElementById('forceF2').value) || 85;
+      const thDeg = parseFloat(document.getElementById('forceTheta').value) || 60;
+      const thRad = (thDeg * Math.PI) / 180;
+
+      document.getElementById('forceF1Val').textContent = F1;
+      document.getElementById('forceF2Val').textContent = F2;
+      document.getElementById('forceThetaVal').textContent = thDeg;
+
+      const sumFx = F1 + F2 * Math.cos(thRad);
+      const sumFy = F2 * Math.sin(thRad);
+      const R = Math.sqrt(sumFx * sumFx + sumFy * sumFy);
+      const alphaRad = Math.atan2(sumFy, sumFx);
+      const alphaDeg = (alphaRad * 180) / Math.PI;
+
+      const lhs = R / Math.sin(Math.PI - thRad);
+      const rhs = alphaRad > 1e-4 ? F2 / Math.sin(alphaRad) : lhs;
+
+      document.getElementById('outR').textContent = `${R.toFixed(2)} N`;
+      document.getElementById('outAlpha').textContent = `${alphaDeg.toFixed(2)}°`;
+      document.getElementById('outSineCheck').textContent = `${lhs.toFixed(1)} N = ${rhs.toFixed(1)} N (Verified)`;
+      document.getElementById('forceComponentsNote').textContent = `ΣFx = ${sumFx.toFixed(2)} N · ΣFy = ${sumFy.toFixed(2)} N`;
+
+      renderForceDiagram(F1, F2, thRad, sumFx, sumFy);
+    }
+
+    function renderForceDiagram(F1, F2, thRad, sumFx, sumFy) {
+      const svg = document.getElementById('forceDiagramSvg');
+      if (!svg) return;
+
+      const ox = 56;
+      const oy = 165;
+      const maxExtent = Math.max(F1, F2, Math.hypot(sumFx, sumFy), 100);
+      const scale = 128 / maxExtent;
+
+      const x1 = ox + F1 * scale;
+      const y1 = oy;
+      const x2 = ox + F2 * Math.cos(thRad) * scale;
+      const y2 = oy - F2 * Math.sin(thRad) * scale;
+      const rx = ox + sumFx * scale;
+      const ry = oy - sumFy * scale;
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="arrLav" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <polygon points="0 0, 7 3.5, 0 7" fill="#BDB2FF" />
+          </marker>
+          <marker id="arrPeach" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <polygon points="0 0, 7 3.5, 0 7" fill="#FFB5A7" />
+          </marker>
+          <marker id="arrMint" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+            <polygon points="0 0, 8 4, 0 8" fill="#A8E6CF" />
+          </marker>
+        </defs>
+        <line x1="${x1}" y1="${y1}" x2="${rx}" y2="${ry}" stroke="rgba(255,255,255,0.28)" stroke-dasharray="4 4" stroke-width="1.3" />
+        <line x1="${x2}" y1="${y2}" x2="${rx}" y2="${ry}" stroke="rgba(255,255,255,0.28)" stroke-dasharray="4 4" stroke-width="1.3" />
+        <line x1="${ox}" y1="${oy}" x2="${x1}" y2="${y1}" stroke="#FFB5A7" stroke-width="3" marker-end="url(#arrPeach)" />
+        <line x1="${ox}" y1="${oy}" x2="${x2}" y2="${y2}" stroke="#BDB2FF" stroke-width="3" marker-end="url(#arrLav)" />
+        <line x1="${ox}" y1="${oy}" x2="${rx}" y2="${ry}" stroke="#A8E6CF" stroke-width="3.4" marker-end="url(#arrMint)" />
+        <circle cx="${ox}" cy="${oy}" r="4" fill="#FFFBF7" />
+        <text x="${(ox + x1) / 2}" y="${oy + 16}" text-anchor="middle" fill="#FFB5A7" font-size="10" font-weight="700" font-family="JetBrains Mono">F1</text>
+        <text x="${Math.max(18, x2 - 8)}" y="${Math.max(16, y2 - 6)}" text-anchor="middle" fill="#BDB2FF" font-size="10" font-weight="700" font-family="JetBrains Mono">F2</text>
+        <text x="${Math.min(242, rx + 10)}" y="${Math.max(16, ry - 4)}" text-anchor="middle" fill="#A8E6CF" font-size="11" font-weight="800" font-family="JetBrains Mono">R</text>
+      `;
+    }
+
+    function resetForceCalc() {
+      document.getElementById('forceF1').value = 120;
+      document.getElementById('forceF2').value = 85;
+      document.getElementById('forceTheta').value = 60;
+      updateForceCalc();
+      showToast('Force solver reset.');
+    }
+
+    function copyForceSolution() {
+      const text = [
+        'Engineering Mechanics — Resultant Force Solution (G. Boaz Hub)',
+        `Given: F1 = ${document.getElementById('forceF1').value} N, F2 = ${document.getElementById('forceF2').value} N, θ = ${document.getElementById('forceTheta').value}°`,
+        `Resultant Magnitude R = ${document.getElementById('outR').textContent}`,
+        `Direction Angle α = ${document.getElementById('outAlpha').textContent} from F1`,
+        `Components: ${document.getElementById('forceComponentsNote').textContent}`,
+      ].join('\n');
+      copyText(text, 'Copied Resultant Force solution!');
+    }
+
+    /* ---------------------------------------------------------------------
+       CONTACT FORM, CLIPBOARD (iFrame-safe) & TOAST UTILITIES
+       --------------------------------------------------------------------- */
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('stuName').value.trim();
+      const pin = document.getElementById('stuPin').value.trim();
+      e.target.reset();
+      showToast(`Thank you, ${name} (${pin}). Your query has been logged for G. Boaz.`);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg || 'Copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('glassToast');
+      const label = document.getElementById('toastMessage');
+      if (!toast || !label) return;
+      label.textContent = msg;
+      toast.classList.add('is-shown');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('is-shown');
+      }, 3200);
+    }
+
+    /* ---------------------------------------------------------------------
+       INITIALIZATION & EVENT WIRING
+       --------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => navigateToSection(btn.dataset.section));
+      });
+
+      document.querySelectorAll('.sem-tab').forEach((btn) => {
+        btn.addEventListener('click', () => setSemesterFilter(btn.dataset.sem));
+      });
+
+      document.querySelectorAll('.calc-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchCalcMode(btn.dataset.calc));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMorphModal();
+      });
+
+      updateDynamicStats();
+      renderSubjects();
+      renderNotices();
+      renderProjects();
+      updateICCalc();
+      updateSOMCalc();
+      updateForceCalc();
+
+      requestAnimationFrame(() => {
+        updateNavSlider();
+        updateFilterSlider();
+        updateCalcSlider();
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      updateNavSlider();
+      updateFilterSlider();
+      updateCalcSlider();
+    });
+  </script>
+</body>
+</html>
